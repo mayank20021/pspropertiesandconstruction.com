@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS Properties & Construction — Build, Buy, Sell & Rent</title>
+  <meta
+    name="description"
+    content="PS Properties & Construction offers construction on demand, property sales, rental assistance, and tenant-finding services. Contact us today."
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo" aria-label="PS Properties & Construction Home">
+      <img src="images/logo.jpeg" alt="PS Properties & Construction Logo" class="logo-img" />
+      <div class="logo-text">
+        <span class="logo-name">PS Properties &amp; Construction</span>
+        <span class="logo-tagline">Build · Buy · Sell · Rent</span>
+        <span class="logo-gstin">GSTIN: 05AJIPR6889F2ZL</span>
+      </div>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="index.html#about" class="nav-link">About</a>
+      <a href="index.html#services" class="nav-link">Services</a>
+      <a href="properties.html" class="nav-link">Properties</a>
+      <a href="tel:+919520955695" class="nav-link nav-call"><i class="fa-solid fa-phone"></i> Call Now</a>
+      <a href="inquiry.html" class="nav-link nav-cta">Send Inquiry</a>
+
+      <!-- Social icons -->
+      <div class="nav-social">
+        <a href="https://www.instagram.com/psproperties_official04" target="_blank" rel="noopener" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61596673243006" target="_blank" rel="noopener" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+      </div>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+    <a href="index.html" class="nav-link active">Home</a>
+    <a href="index.html#about" class="nav-link">About</a>
+    <a href="index.html#services" class="nav-link">Services</a>
+    <a href="properties.html" class="nav-link">Properties</a>
+    <a href="tel:+919520955695" class="nav-link nav-call"><i class="fa-solid fa-phone"></i> Call Now</a>
+    <a href="inquiry.html" class="nav-link nav-cta">Send Inquiry</a>
+
+    <!-- Social icons -->
+    <div class="nav-social">
+      <a href="https://www.instagram.com/psproperties_official04" target="_blank" rel="noopener" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61596673243006" target="_blank" rel="noopener" aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= HERO WITH VIDEO ================= -->
+<section class="hero" aria-label="Hero banner">
+  <!-- Background video -->
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/hero.jpg">
+    <source src="images/hero-video.mp4" type="video/mp4" />
+    Your browser does not support background video.
+  </video>
+
+  <!-- Hero content -->
+  <div class="hero-content">
+    <span class="eyebrow">
+      <span class="eyebrow-line"></span>
+      PS Properties &amp; Construction
+    </span>
+    <h1>
+      Build. Buy.<br />
+      <span class="gold">Sell. Rent.</span>
+    </h1>
+    <p>
+      Your trusted real estate partner for construction on demand,
+      property sales, and rental solutions.
+    </p>
+    <div class="btn-group">
+      <a href="properties.html" class="btn btn-gold">View Properties &#8594;</a>
+      <a href="inquiry.html" class="btn btn-outline-white">Send Inquiry</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEARCH ================= -->
+<section class="search-section" aria-label="Property search">
+  <div class="container">
+    <div class="search-card">
+      <p class="search-label">Find Your Property</p>
+
+      <form class="search-form" id="searchForm">
+        <div class="form-group">
+          <label for="purpose">Looking to</label>
+          <select id="purpose" name="purpose">
+            <option value="">Buy or Rent?</option>
+            <option value="sale">Buy</option>
+            <option value="rent">Rent</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="type">Property Type</label>
+          <select id="type" name="type">
+            <option value="">All Types</option>
+            <option value="flat">Flat / Apartment</option>
+            <option value="house">House</option>
+            <option value="land">Land / Plot</option>
+            <option value="room">Room</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="budget">Budget</label>
+          <select id="budget" name="budget">
+            <option value="">Any Budget</option>
+            <optgroup label="For Purchase">
+              <option value="under-10l">Under ₹10 Lakh</option>
+              <option value="10l-25l">₹10L – ₹25L</option>
+              <option value="25l-50l">₹25L – ₹50L</option>
+              <option value="50l-1cr">₹50L – ₹1 Crore</option>
+              <option value="above-1cr">Above ₹1 Crore</option>
+            </optgroup>
+            <optgroup label="For Rent">
+              <option value="under-10k">Under ₹10,000/mo</option>
+              <option value="10k-20k">₹10,000 – ₹20,000/mo</option>
+              <option value="above-20k">Above ₹20,000/mo</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-gold">Search</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="section bg-light" aria-labelledby="servicesHeading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow-sm">What We Do</span>
+      <h2 id="servicesHeading">Our Services</h2>
+      <p>
+        End-to-end real estate solutions — from building your dream home
+        to finding the right tenant.
+      </p>
+    </div>
+
+    <div class="grid-4">
+      <article class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14M8 11h2v4H8zM14 11h2v4h-2zM8 3h8v4H8z"/>
+          </svg>
+        </div>
+        <h3>Construction on Demand</h3>
+        <p>
+          We build residential and commercial properties to your exact
+          specifications — from foundation to finishing.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h3>Buy Property</h3>
+        <p>
+          Browse curated listings of land, houses, and flats for sale.
+          We help you find the right property at the right price.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4l3 3"/>
+          </svg>
+        </div>
+        <h3>Sell Your Property</h3>
+        <p>
+          List your property with us and reach genuine buyers quickly.
+          We handle marketing, negotiations, and paperwork.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+            <path d="M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+        </div>
+        <h3>Rent / Find Tenants</h3>
+        <p>
+          Looking to rent a property or find reliable tenants?
+          We connect owners and tenants efficiently and transparently.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED PROPERTIES ================= -->
+<section class="section bg-white" aria-labelledby="featuredHeading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow-sm">Handpicked Listings</span>
+      <h2 id="featuredHeading">Featured Properties</h2>
+      <p>Sample listings shown below — real listings will appear once added.</p>
+    </div>
+
+    <div class="grid-4" id="featuredGrid"></div>
+
+    <div class="text-center mt-10">
+      <a href="properties.html" class="btn btn-outline-navy">View All Properties &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT US ================= -->
+<section id="about" class="section bg-white" aria-labelledby="aboutHeading">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="eyebrow-sm">About Us</span>
+        <h2 id="aboutHeading">PS Properties &amp; Construction</h2>
+        <p>
+          PS Properties &amp; Construction is a trusted real estate firm
+          dedicated to making property transactions simple, transparent,
+          and rewarding. We serve buyers, sellers, landlords, and tenants
+          with equal commitment.
+        </p>
+        <p>
+          Whether you want to build a home from scratch, purchase a ready
+          property, sell your existing asset, or find the right tenant —
+          we are your single point of contact for all real estate needs.
+        </p>
+
+        <div class="owner-card">
+          <img src="images/owner.jpeg" alt="Mr. Sunil Singh Rawat, Founder" class="owner-thumb" width="56" height="56" />
+          <div>
+            <strong>Mr. Sunil Singh Rawat</strong>
+            <span>Founder &amp; Owner</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-img-wrap">
+        <img src="images/owner.jpeg" alt="Mr. Sunil Singh Rawat — Owner" class="about-img" width="600" height="420" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="section bg-light" aria-labelledby="whyHeading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow-sm">Our Promise</span>
+      <h2 id="whyHeading">Why Choose Us</h2>
+    </div>
+
+    <div class="grid-2 max-w-3xl mx-auto">
+      <div class="why-card">
+        <div class="why-icon">&#10003;</div>
+        <div>
+          <h4>Trusted Builder</h4>
+          <p>Quality materials and skilled craftsmen on every project.</p>
+        </div>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">&#9201;</div>
+        <div>
+          <h4>End-to-End Service</h4>
+          <p>From first inquiry to final handover — we manage every step.</p>
+        </div>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">&#9776;</div>
+        <div>
+          <h4>Transparent Pricing</h4>
+          <p>No hidden fees. Clear communication at every stage.</p>
+        </div>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">&#128205;</div>
+        <div>
+          <h4>Local Expertise</h4>
+          <p>Deep knowledge of the local property market.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta-section" aria-labelledby="ctaHeading">
+  <div class="cta-blob"></div>
+  <div class="container text-center">
+    <h2 id="ctaHeading">Ready to Find Your Dream Property?</h2>
+    <p>
+      Talk to us today. We will help you buy, sell, rent, or build —
+      exactly the way you want.
+    </p>
+    <div class="btn-group justify-center">
+      <a href="properties.html" class="btn btn-gold">Browse Properties &#8594;</a>
+      <a href="inquiry.html" class="btn btn-outline-white">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="images/logo.jpeg" alt="PS Properties & Construction Logo" class="logo-img" />
+          <div class="logo-text">
+            <span class="logo-name">PS Properties &amp; Construction</span>
+            <span class="logo-tagline">Build · Buy · Sell · Rent</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Your trusted real estate partner for construction,
+          sales, and rentals.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html">All Properties</a></li>
+          <li><a href="properties.html?purpose=sale">Properties for Sale</a></li>
+          <li><a href="properties.html?purpose=rent">Properties for Rent</a></li>
+          <li><a href="inquiry.html">Send Inquiry</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Services</h4>
+        <ul class="footer-links">
+          <li><a href="inquiry.html">Construction on Demand</a></li>
+          <li><a href="inquiry.html">Buy Property</a></li>
+          <li><a href="inquiry.html">Sell Your Property</a></li>
+          <li><a href="inquiry.html">Rent a Property</a></li>
+          <li><a href="inquiry.html">Find Tenants</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Contact</h4>
+        <ul class="footer-links">
+          <li>
+            <a href="https://wa.me/919520955695" target="_blank" rel="noopener">
+              &#128222; +91 95209 55695
+            </a>
+          </li>
+          <li>
+            <a href="mailto:pspropertiesandconstruction@gmail.com">
+              &#9993; pspropertiesandconstruction@gmail.com
+            </a>
+          </li>
+          <li>
+            &#128205; IT Park, Sahastradhara Road, Near Kirsali Chowk,
+            Dehradun, Uttarakhand 248013
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        &copy;
+        <span id="year"></span>
+        PS Properties &amp; Construction.
+        All rights reserved.
+      </span>
+      <span>GST: 05AJIPR6889F2ZL</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= WHATSAPP ================= -->
+<a href="https://wa.me/919520955695" class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script src="js/properties.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

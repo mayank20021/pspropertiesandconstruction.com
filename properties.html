@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Properties — PS Properties & Construction</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo" aria-label="PS Properties & Construction Home">
+      <img src="images/logo.jpeg" alt="PS Properties & Construction Logo" class="logo-img">
+      <div class="logo-text">
+        <span class="logo-name">PS Properties &amp; Construction</span>
+        <span class="logo-tagline">Build · Buy · Sell · Rent</span>
+        <span class="logo-gstin">GSTIN: 05AJIPR6889F2ZL</span>
+      </div>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#about" class="nav-link">About</a>
+      <a href="index.html#services" class="nav-link">Services</a>
+      <a href="properties.html" class="nav-link active">Properties</a>
+      <a href="tel:+919520955695" class="nav-link nav-call"><i class="fa-solid fa-phone"></i> Call Now</a>
+      <a href="inquiry.html" class="nav-link nav-cta">Send Inquiry</a>
+      <div class="nav-social">
+        <a href="https://www.instagram.com/psproperties_official04" target="_blank" rel="noopener" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61596673243006" target="_blank" rel="noopener" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+      </div>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="index.html#about" class="nav-link">About</a>
+    <a href="index.html#services" class="nav-link">Services</a>
+    <a href="properties.html" class="nav-link active">Properties</a>
+    <a href="tel:+919520955695" class="nav-link nav-call"><i class="fa-solid fa-phone"></i> Call Now</a>
+    <a href="inquiry.html" class="nav-link nav-cta">Send Inquiry</a>
+    <div class="nav-social">
+      <a href="https://www.instagram.com/psproperties_official04" target="_blank" rel="noopener" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61596673243006" target="_blank" rel="noopener" aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="page-hero bg-navy">
+  <div class="container">
+    <h1>Our Properties</h1>
+    <p>Browse our sample property listings and contact us for more details.</p>
+  </div>
+</section>
+
+<section class="section bg-light">
+  <div class="container">
+    <div class="filter-bar">
+      <div class="form-group">
+        <label for="f-purpose">Purpose</label>
+        <select id="f-purpose">
+          <option value="">All</option>
+          <option value="sale">For Sale</option>
+          <option value="rent">For Rent</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="f-type">Property Type</label>
+        <select id="f-type">
+          <option value="">All Types</option>
+          <option value="flat">Flat / Apartment</option>
+          <option value="house">House</option>
+          <option value="land">Land / Plot</option>
+          <option value="room">Room</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="f-budget">Budget</label>
+        <select id="f-budget">
+          <option value="">Any Budget</option>
+          <optgroup label="For Purchase">
+            <option value="under-10l">Under ₹10 Lakh</option>
+            <option value="10l-25l">₹10L – ₹25L</option>
+            <option value="25l-50l">₹25L – ₹50L</option>
+            <option value="50l-1cr">₹50L – ₹1 Crore</option>
+            <option value="above-1cr">Above ₹1 Crore</option>
+          </optgroup>
+          <optgroup label="For Rent">
+            <option value="under-10k">Under ₹10,000/mo</option>
+            <option value="10k-20k">₹10,000 – ₹20,000/mo</option>
+            <option value="above-20k">Above ₹20,000/mo</option>
+          </optgroup>
+        </select>
+      </div>
+      <button id="applyFilters" class="btn btn-gold">Apply Filters</button>
+      <button id="clearFilters" class="btn btn-outline-navy">Clear</button>
+    </div>
+
+    <div class="grid-4" id="propertiesGrid"></div>
+
+    <div id="noResults" class="no-results" hidden>
+      No properties match your selected filters.
+      <a href="inquiry.html">Send an inquiry</a> and we can help you find one.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> PS Properties &amp; Construction. All rights reserved.</span>
+      <span>GST: 05AJIPR6889F2ZL</span>
+      <span><a href="inquiry.html">Send Inquiry</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- PROPERTY DETAILS POPUP -->
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <img id="modalImg" class="modal-img" src="images/placeholder.jpg" alt="">
+    <div class="modal-body">
+      <div id="modalBadges" class="modal-badges"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalLocation" class="modal-location"></p>
+      <p id="modalPrice" class="modal-price"></p>
+      <div id="modalSpecs" class="modal-specs"></div>
+      <p id="modalDesc" class="modal-desc"></p>
+      <div class="mt-4"><a href="inquiry.html" class="btn btn-gold">Send Inquiry</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/919520955695" class="whatsapp-fab" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script src="js/properties.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
