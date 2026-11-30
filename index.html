@@ -13,13 +13,19 @@
 
   <link rel="canonical" href="https://pspropertiesandconstruction.com/" />
 
+  <!-- =====================================================
+       STYLES
+  ====================================================== -->
+
   <link rel="stylesheet" href="css/style.css" />
 
+  <!-- Font Awesome -->
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
   />
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
@@ -28,935 +34,108 @@
     rel="stylesheet"
   />
 
-  <!-- ================= SEO / SOCIAL ================= -->
+  <!-- =====================================================
+       SEO / SOCIAL
+  ====================================================== -->
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="PS Properties &amp; Construction, Dehradun">
+  <meta property="og:type" content="website" />
+
+  <meta
+    property="og:title"
+    content="PS Properties &amp; Construction, Dehradun"
+  />
+
   <meta
     property="og:description"
     content="Buy, sell or rent flats, houses and plots, or get construction on demand."
-  >
+  />
+
   <meta
     property="og:url"
     content="https://pspropertiesandconstruction.com/"
-  >
+  />
+
   <meta
     property="og:image"
     content="https://pspropertiesandconstruction.com/images/logo.jpeg"
-  >
+  />
 
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  "name": "PS Properties & Construction",
-  "url": "https://pspropertiesandconstruction.com/",
-  "image": "https://pspropertiesandconstruction.com/images/logo.jpeg",
-  "telephone": "+919520955695",
-  "email": "pspropertiesandconstruction@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "IT Park, Sahastradhara Road, Near Kirsali Chowk",
-    "addressLocality": "Dehradun",
-    "addressRegion": "Uttarakhand",
-    "postalCode": "248013",
-    "addressCountry": "IN"
-  },
-  "sameAs": [
-    "https://www.instagram.com/pspropertiesandconstruction",
-    "https://www.facebook.com/share/1EUmqVs2cy/"
-  ]
-}
-  </script>
-
+  <meta
+    name="theme-color"
+    content="#182d63"
+  />
 
   <!-- =====================================================
-       ADVANCED INTERACTION STYLES
+       STRUCTURED DATA
   ====================================================== -->
 
-  <style>
-
-    /* =====================================================
-       SCROLL PROGRESS
-    ====================================================== */
-
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 0%;
-      height: 3px;
-      background: linear-gradient(
-        90deg,
-        #d4af37,
-        #f4d77b,
-        #d4af37
-      );
-      z-index: 100000;
-      box-shadow: 0 0 12px rgba(212,175,55,0.8);
-      transition: width 0.08s linear;
-      pointer-events: none;
-    }
-
-
-    /* =====================================================
-       SCROLL REVEAL
-    ====================================================== */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(45px);
-      transition:
-        opacity 0.8s ease,
-        transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .reveal-left {
-      opacity: 0;
-      transform: translateX(-55px);
-      transition:
-        opacity 0.9s ease,
-        transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .reveal-right {
-      opacity: 0;
-      transform: translateX(55px);
-      transition:
-        opacity 0.9s ease,
-        transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .reveal-scale {
-      opacity: 0;
-      transform: scale(0.88);
-      transition:
-        opacity 0.8s ease,
-        transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .reveal.visible,
-    .reveal-left.visible,
-    .reveal-right.visible,
-    .reveal-scale.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-
-    /* =====================================================
-       STAGGERED CHILD ANIMATION
-    ====================================================== */
-
-    .stagger > * {
-      opacity: 0;
-      transform: translateY(30px);
-      transition:
-        opacity 0.7s ease,
-        transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .stagger.visible > *:nth-child(1) {
-      transition-delay: 0.05s;
-    }
-
-    .stagger.visible > *:nth-child(2) {
-      transition-delay: 0.12s;
-    }
-
-    .stagger.visible > *:nth-child(3) {
-      transition-delay: 0.19s;
-    }
-
-    .stagger.visible > *:nth-child(4) {
-      transition-delay: 0.26s;
-    }
-
-    .stagger.visible > *:nth-child(5) {
-      transition-delay: 0.33s;
-    }
-
-    .stagger.visible > * {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-
-    /* =====================================================
-       HERO MOTION
-    ====================================================== */
-
-    .hero {
-      overflow: hidden;
-      position: relative;
-    }
-
-    .hero-video {
-      transform: scale(1.04);
-      transition:
-        transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-        opacity 0.8s ease;
-      will-change: transform;
-    }
-
-    .hero-content {
-      animation:
-        heroContentIn 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-
-    @keyframes heroContentIn {
-      from {
-        opacity: 0;
-        transform:
-          translateY(45px)
-          scale(0.97);
-      }
-
-      to {
-        opacity: 1;
-        transform:
-          translateY(0)
-          scale(1);
-      }
-    }
-
-
-    /* =====================================================
-       HERO EYEBROW
-    ====================================================== */
-
-    .eyebrow {
-      animation:
-        eyebrowIn 1s ease 0.15s both;
-    }
-
-    @keyframes eyebrowIn {
-      from {
-        opacity: 0;
-        letter-spacing: 5px;
-      }
-
-      to {
-        opacity: 1;
-        letter-spacing: normal;
-      }
-    }
-
-
-    /* =====================================================
-       GOLD TEXT SHIMMER
-    ====================================================== */
-
-    .gold {
-      background:
-        linear-gradient(
-          110deg,
-          #d4af37 0%,
-          #f7df8b 40%,
-          #d4af37 60%,
-          #b98f20 100%
-        );
-
-      background-size: 250% auto;
-
-      -webkit-background-clip: text;
-      background-clip: text;
-
-      -webkit-text-fill-color: transparent;
-
-      animation:
-        goldShimmer 5s linear infinite;
-    }
-
-    @keyframes goldShimmer {
-      0% {
-        background-position: 200% center;
-      }
-
-      100% {
-        background-position: -200% center;
-      }
-    }
-
-
-    /* =====================================================
-       BUTTON INTERACTION
-    ====================================================== */
-
-    .btn {
-      position: relative;
-      overflow: hidden;
-      transform-style: preserve-3d;
-      transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
-      will-change: transform;
-    }
-
-    .btn::before {
-      content: "";
-
-      position: absolute;
-
-      top: 0;
-      left: -120%;
-
-      width: 80%;
-      height: 100%;
-
-      background:
-        linear-gradient(
-          105deg,
-          transparent,
-          rgba(255,255,255,0.35),
-          transparent
-        );
-
-      transform: skewX(-20deg);
-
-      transition:
-        left 0.6s ease;
-
-      pointer-events: none;
-    }
-
-    .btn:hover::before {
-      left: 140%;
-    }
-
-    .btn:hover {
-      transform:
-        translateY(-4px)
-        scale(1.02);
-
-      box-shadow:
-        0 15px 35px rgba(0,0,0,0.18);
-    }
-
-
-    /* =====================================================
-       SERVICE CARD 3D
-    ====================================================== */
-
-    .service-card {
-      transform-style: preserve-3d;
-      perspective: 1000px;
-
-      transition:
-        transform 0.15s ease-out,
-        box-shadow 0.3s ease,
-        border-color 0.3s ease;
-
-      will-change: transform;
-    }
-
-    .service-card:hover {
-      box-shadow:
-        0 25px 60px rgba(24,45,99,0.14);
-    }
-
-    .service-card .service-icon {
-      transition:
-        transform 0.35s ease;
-    }
-
-    .service-card:hover .service-icon {
-      transform:
-        translateZ(25px)
-        scale(1.08)
-        rotate(-4deg);
-    }
-
-    .service-card h3,
-    .service-card p {
-      transition:
-        transform 0.35s ease;
-    }
-
-    .service-card:hover h3 {
-      transform:
-        translateZ(15px);
-    }
-
-    .service-card:hover p {
-      transform:
-        translateZ(8px);
-    }
-
-
-    /* =====================================================
-       PROPERTY CARDS
-    ====================================================== */
-
-    .property-card {
-      transform-style: preserve-3d;
-      perspective: 1000px;
-
-      transition:
-        transform 0.15s ease-out,
-        box-shadow 0.3s ease;
-
-      will-change: transform;
-    }
-
-    .property-card:hover {
-      box-shadow:
-        0 25px 65px rgba(24,45,99,0.16);
-    }
-
-
-    /* =====================================================
-       ABOUT IMAGE
-    ====================================================== */
-
-    .about-img-wrap {
-      overflow: hidden;
-      border-radius: 24px;
-      transform-style: preserve-3d;
-    }
-
-    .about-img {
-      transition:
-        transform 0.8s cubic-bezier(0.2,0.8,0.2,1),
-        filter 0.5s ease;
-    }
-
-    .about-img-wrap:hover .about-img {
-      transform: scale(1.055);
-      filter: brightness(1.04);
-    }
-
-
-    /* =====================================================
-       WHY CARDS
-    ====================================================== */
-
-    .why-card {
-      transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-    }
-
-    .why-card:hover {
-      transform:
-        translateY(-7px);
-
-      box-shadow:
-        0 20px 45px rgba(24,45,99,0.10);
-    }
-
-    .why-icon {
-      transition:
-        transform 0.4s ease;
-    }
-
-    .why-card:hover .why-icon {
-      transform:
-        rotate(8deg)
-        scale(1.1);
-    }
-
-
-    /* =====================================================
-       CTA MOTION
-    ====================================================== */
-
-    .cta-section {
-      overflow: hidden;
-      position: relative;
-    }
-
-    .cta-blob {
-      animation:
-        blobFloat 7s ease-in-out infinite;
-    }
-
-    @keyframes blobFloat {
-
-      0%,
-      100% {
-        transform:
-          translate3d(0,0,0)
-          scale(1);
-      }
-
-      50% {
-        transform:
-          translate3d(20px,-15px,0)
-          scale(1.06);
-      }
-
-    }
-
-
-    /* =====================================================
-       HEADER SCROLL EFFECT
-    ====================================================== */
-
-    .site-header {
-      transition:
-        background 0.35s ease,
-        box-shadow 0.35s ease,
-        transform 0.35s ease;
-    }
-
-    .site-header.scrolled {
-      background:
-        rgba(255,255,255,0.94);
-
-      backdrop-filter:
-        blur(16px);
-
-      -webkit-backdrop-filter:
-        blur(16px);
-
-      box-shadow:
-        0 8px 30px rgba(0,0,0,0.08);
-    }
-
-
-    /* =====================================================
-       NAV LINK HOVER
-    ====================================================== */
-
-    .nav-link {
-      position: relative;
-    }
-
-    .desktop-nav .nav-link:not(.nav-cta)::after {
-      content: "";
-
-      position: absolute;
-
-      left: 50%;
-      bottom: -7px;
-
-      width: 0;
-      height: 2px;
-
-      background: #d4af37;
-
-      transform: translateX(-50%);
-
-      transition:
-        width 0.3s ease;
-    }
-
-    .desktop-nav .nav-link:not(.nav-cta):hover::after,
-    .desktop-nav .nav-link.active::after {
-      width: 70%;
-    }
-
-
-    /* =====================================================
-       SEARCH CARD
-    ====================================================== */
-
-    .search-card {
-      transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease;
-    }
-
-    .search-card:hover {
-      transform:
-        translateY(-5px);
-
-      box-shadow:
-        0 25px 60px rgba(24,45,99,0.13);
-    }
-
-
-    /* =====================================================
-       SEARCH INPUT MOTION
-    ====================================================== */
-
-    .form-group select {
-      transition:
-        border-color 0.25s ease,
-        box-shadow 0.25s ease,
-        transform 0.2s ease;
-    }
-
-    .form-group select:focus {
-      transform:
-        translateY(-2px);
-
-      box-shadow:
-        0 8px 25px rgba(24,45,99,0.10);
-    }
-
-
-    /* =====================================================
-       LOGO 3D TRIGGER
-    ====================================================== */
-
-    .logo-3d-trigger {
-      position: relative;
-      display: flex;
-      align-items: center;
-
-      transform-style: preserve-3d;
-      perspective: 1000px;
-
-      transition:
-        transform 0.18s ease-out,
-        filter 0.25s ease,
-        z-index 0s;
-
-      will-change: transform;
-
-      cursor: pointer;
-
-      z-index: 10;
-    }
-
-    .logo-3d-trigger:hover {
-      z-index: 50;
-    }
-
-    .logo-3d-trigger .logo-img {
-      transform-style: preserve-3d;
-      backface-visibility: visible;
-
-      transition:
-        transform 0.18s ease-out,
-        filter 0.25s ease;
-
-      will-change: transform;
-    }
-
-    .logo-3d-trigger:hover .logo-img {
-      filter:
-        drop-shadow(0 12px 12px rgba(0,0,0,0.35))
-        drop-shadow(0 0 10px rgba(212,175,55,0.28));
-    }
-
-
-    /* =====================================================
-       LOGO SHINE
-    ====================================================== */
-
-    .logo-3d-trigger::after {
-      content: "";
-
-      position: absolute;
-
-      left: 0;
-      top: 0;
-
-      width: 45px;
-      height: 100%;
-
-      border-radius: 12px;
-
-      background:
-        linear-gradient(
-          105deg,
-          transparent 0%,
-          rgba(255,255,255,0.05) 35%,
-          rgba(255,255,255,0.5) 50%,
-          rgba(255,255,255,0.05) 65%,
-          transparent 100%
-        );
-
-      transform:
-        translateX(-120%)
-        skewX(-18deg);
-
-      pointer-events: none;
-
-      opacity: 0;
-    }
-
-    .logo-3d-trigger:hover::after {
-      opacity: 1;
-      animation:
-        logoShine 0.8s ease forwards;
-    }
-
-    @keyframes logoShine {
-
-      0% {
-        transform:
-          translateX(-120%)
-          skewX(-18deg);
-      }
-
-      100% {
-        transform:
-          translateX(280%)
-          skewX(-18deg);
-      }
-
-    }
-
-
-    /* =====================================================
-       LOGO VIEWER
-    ====================================================== */
-
-    .logo-viewer {
-      position: fixed;
-      inset: 0;
-
-      width: 100%;
-      height: 100%;
-
-      background:
-        radial-gradient(
-          circle at center,
-          rgba(31,51,71,0.94) 0%,
-          rgba(10,17,29,0.97) 70%,
-          rgba(5,9,16,0.99) 100%
-        );
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      padding: 30px;
-
-      opacity: 0;
-      visibility: hidden;
-
-      transition:
-        opacity 0.35s ease,
-        visibility 0.35s ease;
-
-      z-index: 99999;
-
-      perspective: 1400px;
-    }
-
-    .logo-viewer.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-
-    /* =====================================================
-       LOGO VIEWER CARD
-    ====================================================== */
-
-    .logo-viewer-card {
-      position: relative;
-
-      width: min(520px, 85vw);
-      min-height: min(520px, 75vh);
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      padding: 45px;
-
-      border-radius: 30px;
-
-      background:
-        linear-gradient(
-          145deg,
-          rgba(255,255,255,0.12),
-          rgba(255,255,255,0.025)
-        );
-
-      border: 1px solid rgba(212,175,55,0.5);
-
-      box-shadow:
-        0 40px 100px rgba(0,0,0,0.65),
-        inset 0 1px 0 rgba(255,255,255,0.12);
-
-      backdrop-filter: blur(15px);
-
-      transform:
-        perspective(1400px)
-        rotateX(12deg)
-        rotateY(-12deg)
-        scale(0.72);
-
-      opacity: 0;
-
-      transition:
-        transform 0.6s cubic-bezier(0.2,0.8,0.2,1),
-        opacity 0.4s ease;
-    }
-
-    .logo-viewer.active .logo-viewer-card {
-      transform:
-        perspective(1400px)
-        rotateX(0deg)
-        rotateY(0deg)
-        scale(1);
-
-      opacity: 1;
-    }
-
-
-    /* =====================================================
-       LARGE LOGO
-    ====================================================== */
-
-    .logo-viewer-image {
-      width: min(380px, 70vw);
-      max-height: 65vh;
-
-      object-fit: contain;
-
-      border-radius: 22px;
-
-      box-shadow:
-        0 30px 70px rgba(0,0,0,0.5),
-        0 0 35px rgba(212,175,55,0.18);
-
-      transform:
-        perspective(900px)
-        rotateY(0deg)
-        rotateX(0deg);
-
-      transition:
-        transform 0.25s ease-out,
-        box-shadow 0.3s ease;
-
-      cursor: grab;
-
-      user-select: none;
-    }
-
-    .logo-viewer-image:active {
-      cursor: grabbing;
-    }
-
-
-    /* =====================================================
-       CLOSE BUTTON
-    ====================================================== */
-
-    .logo-viewer-close {
-      position: absolute;
-
-      top: 18px;
-      right: 18px;
-
-      width: 48px;
-      height: 48px;
-
-      border: 1px solid rgba(212,175,55,0.65);
-
-      border-radius: 50%;
-
-      background:
-        rgba(8,15,26,0.75);
-
-      color: #ffffff;
-
-      font-size: 30px;
-      line-height: 1;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      cursor: pointer;
-
-      transition:
-        transform 0.2s ease,
-        background 0.2s ease,
-        color 0.2s ease;
-    }
-
-    .logo-viewer-close:hover {
-      transform:
-        rotate(90deg)
-        scale(1.1);
-
-      background: #d4af37;
-
-      color: #182d63;
-    }
-
-
-    /* =====================================================
-       VIEWER TEXT
-    ====================================================== */
-
-    .logo-viewer-label {
-      position: absolute;
-
-      bottom: 24px;
-      left: 50%;
-
-      transform: translateX(-50%);
-
-      color: rgba(255,255,255,0.78);
-
-      font-family: Inter, sans-serif;
-
-      font-size: 13px;
-
-      letter-spacing: 1.5px;
-
-      text-transform: uppercase;
-
-      white-space: nowrap;
-    }
-
-
-    /* =====================================================
-       MOBILE
-    ====================================================== */
-
-    @media (max-width: 600px) {
-
-
-      .logo-viewer-card {
-        width: 90vw;
-        min-height: 420px;
-        padding: 25px;
-        border-radius: 22px;
-      }
-
-      .logo-viewer-image {
-        width: 72vw;
-      }
-
-      .logo-viewer-close {
-        width: 42px;
-        height: 42px;
-        font-size: 26px;
-      }
-
-      .logo-viewer-label {
-        font-size: 10px;
-        letter-spacing: 1px;
-      }
-
-    }
-
-
-    /* =====================================================
-       REDUCED MOTION
-    ====================================================== */
-
-    @media (prefers-reduced-motion: reduce) {
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-      }
-
-
-    }
-
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "PS Properties & Construction",
+    "url": "https://pspropertiesandconstruction.com/",
+    "image": "https://pspropertiesandconstruction.com/images/logo.jpeg",
+    "telephone": "+919520955695",
+    "email": "pspropertiesandconstruction@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "IT Park, Sahastradhara Road, Near Kirsali Chowk",
+      "addressLocality": "Dehradun",
+      "addressRegion": "Uttarakhand",
+      "postalCode": "248013",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://www.instagram.com/pspropertiesandconstruction",
+      "https://www.facebook.com/share/1EUmqVs2cy/"
+    ]
+  }
+  </script>
 
 </head>
 
 
-<body>
+<body class="page-entering">
+
+
+<!-- =====================================================
+     PREMIUM PAGE LOADER
+====================================================== -->
+
+<div
+  id="pageLoader"
+  aria-label="Loading PS Properties & Construction"
+>
+
+  <div class="loader-inner">
+
+    <img
+      src="images/logo.jpeg"
+      alt="PS Properties & Construction"
+      class="loader-logo"
+    />
+
+    <div class="loader-brand">
+      PS Properties &amp; Construction
+    </div>
+
+    <div class="loader-subtitle">
+      Build · Buy · Sell · Rent
+    </div>
+
+    <div class="loader-progress">
+      <span></span>
+    </div>
+
+    <div class="loader-status">
+      Preparing your property experience
+    </div>
+
+  </div>
+
+</div>
+
 
 <!-- =====================================================
      SCROLL PROGRESS
@@ -968,7 +147,9 @@
 ></div>
 
 
-<!-- ================= HEADER ================= -->
+<!-- =====================================================
+     HEADER
+====================================================== -->
 
 <header
   class="site-header"
@@ -1013,7 +194,9 @@
     </a>
 
 
-    <!-- ================= DESKTOP NAV ================= -->
+    <!-- =================================================
+         DESKTOP NAVIGATION
+    ================================================== -->
 
     <nav
       class="desktop-nav"
@@ -1089,7 +272,9 @@
     </nav>
 
 
-    <!-- ================= HAMBURGER ================= -->
+    <!-- =================================================
+         MOBILE MENU BUTTON
+    ================================================== -->
 
     <button
       class="hamburger"
@@ -1107,7 +292,9 @@
   </div>
 
 
-  <!-- ================= MOBILE NAV ================= -->
+  <!-- =================================================
+       MOBILE NAVIGATION
+  ================================================== -->
 
   <nav
     class="mobile-nav"
@@ -1187,6 +374,10 @@
 </header>
 
 
+<!-- =====================================================
+     MAIN
+====================================================== -->
+
 <main>
 
 
@@ -1197,7 +388,6 @@
 <section
   class="hero"
   aria-label="Hero banner"
-  style="background:#182d63;"
 >
 
   <!-- Background video -->
@@ -1209,8 +399,6 @@
     loop
     playsinline
     preload="auto"
-    style="opacity:0; transition:opacity .6s ease; background:transparent;"
-    onloadeddata="this.style.opacity=1"
   >
 
     <source
@@ -1223,7 +411,29 @@
   </video>
 
 
-  <!-- Hero content -->
+  <!-- =================================================
+       3D FLOATING ELEMENTS
+  ================================================== -->
+
+  <div
+    class="hero-orb hero-orb-1"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="hero-orb hero-orb-2"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="hero-orb hero-orb-3"
+    aria-hidden="true"
+  ></div>
+
+
+  <!-- =================================================
+       HERO CONTENT
+  ================================================== -->
 
   <div class="hero-content">
 
@@ -1277,7 +487,7 @@
 
 
 <!-- =====================================================
-     SEARCH
+     PROPERTY SEARCH
 ====================================================== -->
 
 <section
@@ -1936,6 +1146,7 @@
 
 </section>
 
+
 </main>
 
 
@@ -1953,6 +1164,7 @@
     class="modal"
     role="dialog"
     aria-modal="true"
+    aria-labelledby="modalTitle"
   >
 
     <button
@@ -2077,6 +1289,8 @@
     <div class="footer-grid">
 
 
+      <!-- FOOTER BRAND -->
+
       <div>
 
         <a
@@ -2114,6 +1328,8 @@
 
       </div>
 
+
+      <!-- QUICK LINKS -->
 
       <div>
 
@@ -2159,6 +1375,8 @@
       </div>
 
 
+      <!-- SERVICES -->
+
       <div>
 
         <h4 class="footer-heading">
@@ -2202,6 +1420,8 @@
 
       </div>
 
+
+      <!-- CONTACT -->
 
       <div>
 
@@ -2248,6 +1468,10 @@
     </div>
 
 
+    <!-- =================================================
+         FOOTER BOTTOM
+    ================================================== -->
+
     <div class="footer-bottom">
 
       <span>
@@ -2275,7 +1499,7 @@
 
 
 <!-- =====================================================
-     WHATSAPP
+     WHATSAPP FLOATING BUTTON
 ====================================================== -->
 
 <a
@@ -2292,822 +1516,12 @@
 
 
 <!-- =====================================================
-     EXISTING JAVASCRIPT
+     JAVASCRIPT
 ====================================================== -->
 
 <script src="js/properties.js"></script>
-
 <script src="js/main.js"></script>
-
 <script src="motion-3d.js"></script>
-
-
-<!-- =====================================================
-     ADVANCED INTERACTION SCRIPT
-====================================================== -->
-
-<script>
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  /* =====================================================
-     SCROLL PROGRESS
-  ===================================================== */
-
-  const scrollProgress =
-    document.getElementById("scrollProgress");
-
-  function updateScrollProgress() {
-
-    const scrollTop =
-      window.scrollY;
-
-    const documentHeight =
-      document.documentElement.scrollHeight -
-      window.innerHeight;
-
-    const percentage =
-      documentHeight > 0
-        ? (scrollTop / documentHeight) * 100
-        : 0;
-
-    scrollProgress.style.width =
-      percentage + "%";
-
-  }
-
-  window.addEventListener(
-    "scroll",
-    updateScrollProgress,
-    { passive: true }
-  );
-
-  updateScrollProgress();
-
-
-  /* =====================================================
-     HEADER SCROLL EFFECT
-  ===================================================== */
-
-  const siteHeader =
-    document.getElementById("siteHeader");
-
-  function updateHeader() {
-
-    if (window.scrollY > 35) {
-      siteHeader.classList.add("scrolled");
-    } else {
-      siteHeader.classList.remove("scrolled");
-    }
-
-  }
-
-  window.addEventListener(
-    "scroll",
-    updateHeader,
-    { passive: true }
-  );
-
-  updateHeader();
-
-
-  /* =====================================================
-     DESKTOP POINTER CHECK
-  ===================================================== */
-
-  const desktopPointer =
-    window.matchMedia("(pointer:fine)");
-
-
-  /* =====================================================
-     SCROLL REVEAL OBSERVER
-  ===================================================== */
-
-  const revealElements =
-    document.querySelectorAll(
-      ".reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger"
-    );
-
-  const revealObserver =
-    new IntersectionObserver(
-      function (entries) {
-
-        entries.forEach(function (entry) {
-
-          if (entry.isIntersecting) {
-
-            entry.target.classList.add("visible");
-
-            revealObserver.unobserve(
-              entry.target
-            );
-
-          }
-
-        });
-
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -60px 0px"
-      }
-    );
-
-
-  revealElements.forEach(function (element) {
-
-    revealObserver.observe(element);
-
-  });
-
-
-  /* =====================================================
-     HERO PARALLAX
-  ===================================================== */
-
-  const hero =
-    document.querySelector(".hero");
-
-  const heroVideo =
-    document.querySelector(".hero-video");
-
-  const heroContent =
-    document.querySelector(".hero-content");
-
-
-  if (
-    hero &&
-    heroVideo &&
-    desktopPointer.matches
-  ) {
-
-    hero.addEventListener(
-      "pointermove",
-      function (event) {
-
-        const rect =
-          hero.getBoundingClientRect();
-
-        const x =
-          (event.clientX - rect.left) /
-            rect.width -
-          0.5;
-
-        const y =
-          (event.clientY - rect.top) /
-            rect.height -
-          0.5;
-
-
-        heroVideo.style.transform =
-          `
-          scale(1.06)
-          translate3d(
-            ${x * -10}px,
-            ${y * -8}px,
-            0
-          )
-          `;
-
-
-        heroContent.style.transform =
-          `
-          translate3d(
-            ${x * 7}px,
-            ${y * 5}px,
-            0
-          )
-          `;
-
-      }
-    );
-
-
-    hero.addEventListener(
-      "pointerleave",
-      function () {
-
-        heroVideo.style.transform =
-          "scale(1.04)";
-
-        heroContent.style.transform =
-          "translate3d(0,0,0)";
-
-      }
-    );
-
-  }
-
-
-  /* =====================================================
-     3D SERVICE CARD TILT
-  ===================================================== */
-
-  const serviceCards =
-    document.querySelectorAll(
-      ".service-card"
-    );
-
-
-  if (desktopPointer.matches) {
-
-    serviceCards.forEach(function (card) {
-
-      card.addEventListener(
-        "pointermove",
-        function (event) {
-
-          const rect =
-            card.getBoundingClientRect();
-
-          const x =
-            (event.clientX - rect.left) /
-              rect.width -
-            0.5;
-
-          const y =
-            (event.clientY - rect.top) /
-              rect.height -
-            0.5;
-
-
-          const rotateY =
-            x * 10;
-
-          const rotateX =
-            -y * 10;
-
-
-          card.style.transform =
-            `
-            perspective(1000px)
-            rotateX(${rotateX}deg)
-            rotateY(${rotateY}deg)
-            translateY(-5px)
-            scale(1.015)
-            `;
-
-        }
-      );
-
-
-      card.addEventListener(
-        "pointerleave",
-        function () {
-
-          card.style.transform =
-            "";
-
-        }
-      );
-
-    });
-
-  }
-
-
-  /* =====================================================
-     PROPERTY CARD 3D TILT
-  ===================================================== */
-
-  function enablePropertyCardMotion() {
-
-    const propertyCards =
-      document.querySelectorAll(
-        ".property-card"
-      );
-
-
-    if (!desktopPointer.matches) {
-      return;
-    }
-
-
-    propertyCards.forEach(function (card) {
-
-      if (
-        card.dataset.motionReady === "true"
-      ) {
-        return;
-      }
-
-      card.dataset.motionReady = "true";
-
-
-      card.addEventListener(
-        "pointermove",
-        function (event) {
-
-          const rect =
-            card.getBoundingClientRect();
-
-          const x =
-            (event.clientX - rect.left) /
-              rect.width -
-            0.5;
-
-          const y =
-            (event.clientY - rect.top) /
-              rect.height -
-            0.5;
-
-
-          card.style.transform =
-            `
-            perspective(1000px)
-            rotateX(${-y * 8}deg)
-            rotateY(${x * 8}deg)
-            translateY(-6px)
-            scale(1.015)
-            `;
-
-        }
-      );
-
-
-      card.addEventListener(
-        "pointerleave",
-        function () {
-
-          card.style.transform =
-            "";
-
-        }
-      );
-
-    });
-
-  }
-
-
-  enablePropertyCardMotion();
-
-
-  /* =====================================================
-     WATCH FOR DYNAMIC PROPERTY CARDS
-  ===================================================== */
-
-  const featuredGrid =
-    document.getElementById(
-      "featuredGrid"
-    );
-
-
-  if (featuredGrid) {
-
-    const propertyObserver =
-      new MutationObserver(function () {
-
-        enablePropertyCardMotion();
-
-      });
-
-
-    propertyObserver.observe(
-      featuredGrid,
-      {
-        childList: true,
-        subtree: true
-      }
-    );
-
-  }
-
-
-  /* =====================================================
-     MAGNETIC BUTTONS
-  ===================================================== */
-
-  const magneticButtons =
-    document.querySelectorAll(
-      ".magnetic"
-    );
-
-
-  if (desktopPointer.matches) {
-
-    magneticButtons.forEach(function (button) {
-
-      button.addEventListener(
-        "pointermove",
-        function (event) {
-
-          const rect =
-            button.getBoundingClientRect();
-
-          const x =
-            event.clientX -
-            (rect.left + rect.width / 2);
-
-          const y =
-            event.clientY -
-            (rect.top + rect.height / 2);
-
-
-          button.style.transform =
-            `
-            translate(
-              ${x * 0.12}px,
-              ${y * 0.12}px
-            )
-            scale(1.03)
-            `;
-
-        }
-      );
-
-
-      button.addEventListener(
-        "pointerleave",
-        function () {
-
-          button.style.transform =
-            "";
-
-        }
-      );
-
-    });
-
-  }
-
-
-  /* =====================================================
-     SMOOTH INTERNAL ANCHOR SCROLL
-  ===================================================== */
-
-  document
-    .querySelectorAll(
-      'a[href^="#"]'
-    )
-    .forEach(function (link) {
-
-      link.addEventListener(
-        "click",
-        function (event) {
-
-          const targetId =
-            this.getAttribute("href");
-
-          if (
-            targetId === "#" ||
-            !targetId
-          ) {
-            return;
-          }
-
-
-          const target =
-            document.querySelector(
-              targetId
-            );
-
-
-          if (target) {
-
-            event.preventDefault();
-
-
-            target.scrollIntoView({
-              behavior: "smooth",
-              block: "start"
-            });
-
-          }
-
-        }
-      );
-
-    });
-
-
-  /* =====================================================
-     LOGO 3D VIEWER
-  ===================================================== */
-
-  const logoTriggers =
-    document.querySelectorAll(
-      "[data-logo-viewer]"
-    );
-
-  const viewer =
-    document.getElementById(
-      "logoViewer"
-    );
-
-  const viewerCard =
-    document.getElementById(
-      "logoViewerCard"
-    );
-
-  const viewerImage =
-    document.getElementById(
-      "logoViewerImage"
-    );
-
-  const closeButton =
-    document.getElementById(
-      "logoViewerClose"
-    );
-
-
-  if (
-    !viewer ||
-    !viewerCard ||
-    !viewerImage
-  ) {
-    return;
-  }
-
-
-  /* =====================================================
-     HEADER / FOOTER LOGO HOVER 3D
-  ===================================================== */
-
-  logoTriggers.forEach(function (logo) {
-
-    const image =
-      logo.querySelector(
-        ".logo-img"
-      );
-
-
-    if (!image) {
-      return;
-    }
-
-
-    logo.addEventListener(
-      "pointermove",
-      function (event) {
-
-        if (
-          event.pointerType !== "mouse"
-        ) {
-          return;
-        }
-
-
-        const rect =
-          logo.getBoundingClientRect();
-
-
-        const x =
-          (event.clientX -
-            rect.left) /
-            rect.width -
-          0.5;
-
-
-        const y =
-          (event.clientY -
-            rect.top) /
-            rect.height -
-          0.5;
-
-
-        const rotateY =
-          x * 22;
-
-
-        const rotateX =
-          -y * 18;
-
-
-        const moveX =
-          x * 5;
-
-
-        const moveY =
-          y * 5;
-
-
-        image.style.transform =
-          "perspective(700px)" +
-          " translate3d(" +
-          moveX +
-          "px," +
-          moveY +
-          "px,0)" +
-          " rotateX(" +
-          rotateX +
-          "deg)" +
-          " rotateY(" +
-          rotateY +
-          "deg)" +
-          " scale(1.08)";
-
-      }
-    );
-
-
-    logo.addEventListener(
-      "pointerleave",
-      function () {
-
-        image.style.transform =
-          "perspective(700px)" +
-          " rotateX(0deg)" +
-          " rotateY(0deg)" +
-          " scale(1)";
-
-      }
-    );
-
-
-    logo.addEventListener(
-      "click",
-      function (event) {
-
-        event.preventDefault();
-
-        openLogoViewer();
-
-      }
-    );
-
-  });
-
-
-  /* =====================================================
-     OPEN LOGO VIEWER
-  ===================================================== */
-
-  function openLogoViewer() {
-
-    viewer.classList.add("active");
-
-    viewer.setAttribute(
-      "aria-hidden",
-      "false"
-    );
-
-    document.body.style.overflow =
-      "hidden";
-
-
-    viewerImage.style.transform =
-      "perspective(900px)" +
-      "rotateX(0deg)" +
-      "rotateY(0deg)" +
-      "scale(1)";
-
-  }
-
-
-  /* =====================================================
-     CLOSE LOGO VIEWER
-  ===================================================== */
-
-  function closeLogoViewer() {
-
-    viewer.classList.remove(
-      "active"
-    );
-
-    viewer.setAttribute(
-      "aria-hidden",
-      "true"
-    );
-
-    document.body.style.overflow =
-      "";
-
-  }
-
-
-  if (closeButton) {
-
-    closeButton.addEventListener(
-      "click",
-      closeLogoViewer
-    );
-
-  }
-
-
-  /* =====================================================
-     CLICK OUTSIDE LOGO
-  ===================================================== */
-
-  viewer.addEventListener(
-    "click",
-    function (event) {
-
-      if (
-        event.target === viewer
-      ) {
-
-        closeLogoViewer();
-
-      }
-
-    }
-  );
-
-
-  /* =====================================================
-     ESC KEY
-  ===================================================== */
-
-  document.addEventListener(
-    "keydown",
-    function (event) {
-
-      if (
-        event.key === "Escape" &&
-        viewer.classList.contains(
-          "active"
-        )
-      ) {
-
-        closeLogoViewer();
-
-      }
-
-    }
-  );
-
-
-  /* =====================================================
-     LARGE LOGO 3D MOVEMENT
-  ===================================================== */
-
-  viewer.addEventListener(
-    "pointermove",
-    function (event) {
-
-      if (
-        event.pointerType !== "mouse" ||
-        !viewer.classList.contains(
-          "active"
-        )
-      ) {
-        return;
-      }
-
-
-      const rect =
-        viewerCard.getBoundingClientRect();
-
-
-      const x =
-        (event.clientX -
-          rect.left) /
-          rect.width -
-        0.5;
-
-
-      const y =
-        (event.clientY -
-          rect.top) /
-          rect.height -
-        0.5;
-
-
-      const rotateY =
-        x * 18;
-
-
-      const rotateX =
-        -y * 15;
-
-
-      viewerImage.style.transform =
-        "perspective(900px)" +
-        " rotateX(" +
-        rotateX +
-        "deg)" +
-        " rotateY(" +
-        rotateY +
-        "deg)" +
-        " scale(1.04)";
-
-    }
-  );
-
-
-  /* =====================================================
-     RESET LARGE LOGO
-  ===================================================== */
-
-  viewer.addEventListener(
-    "pointerleave",
-    function () {
-
-      viewerImage.style.transform =
-        "perspective(900px)" +
-        " rotateX(0deg)" +
-        " rotateY(0deg)" +
-        " scale(1)";
-
-    }
-  );
-
-
-});
-
-</script>
 
 
 </body>
