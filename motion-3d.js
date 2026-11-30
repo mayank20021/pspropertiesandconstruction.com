@@ -1,160 +1,43 @@
 /* =========================================================
    PS PROPERTIES & CONSTRUCTION
-   ADVANCED 3D MOTION ENGINE
-   ---------------------------------------------------------
-   Features:
-   - 3D navigation wave
-   - Interactive 3D logo
-   - Logo lightbox
-   - 3D service/property/why cards
-   - Dynamic card detection
-   - Hero parallax
-   - Mouse depth tracking
-   - Scroll-based motion
-   - Magnetic buttons
-   - Glare effects
-   - Page entrance motion
-   - Reduced-motion support
-   - No external library required
+   3D MOTION + LOGO INTERACTION + NAV BUTTON WAVE
+   No external library required
 ========================================================= */
 
 (function () {
   "use strict";
 
-  /* =======================================================
-     CONFIG
-  ======================================================= */
-
-  const CONFIG = {
-    cardTilt: 18,
-    logoTilt: 20,
-    heroTilt: 10,
-    magneticStrength: 0.18,
-    scrollParallax: 0.18
-  };
-
-
-  /* =======================================================
-     GLOBAL STATE
-  ======================================================= */
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-
-  let motionStarted = false;
-
-
-  /* =======================================================
-     START MOTION
-  ======================================================= */
-
   function startMotion() {
 
-    if (motionStarted) {
-      return;
-    }
+    /* =====================================================
+       REDUCED MOTION
+    ===================================================== */
 
-    motionStarted = true;
-
-
-    injectMotionStyles();
-
-
-    if (reducedMotion) {
-
-      document.documentElement.classList.add(
-        "motion-reduced"
-      );
-
-      return;
-
-    }
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
 
-    initPageEntrance();
+    /* =====================================================
+       INJECT MOTION CSS
+    ===================================================== */
 
-    initNavigationWave();
-
-    initLogo3D();
-
-    init3DCards();
-
-    initHeroParallax();
-
-    initMagneticButtons();
-
-    initScrollDepth();
-
-    initDynamicCards();
-
-    initGlobalPointerGlow();
-
-  }
-
-
-  /* =======================================================
-     INJECT MOTION CSS
-  ======================================================= */
-
-  function injectMotionStyles() {
-
-    if (
-      document.getElementById(
-        "ps-motion-engine-style"
-      )
-    ) {
-      return;
-    }
-
-
-    const style =
-      document.createElement("style");
-
-
-    style.id =
-      "ps-motion-engine-style";
-
+    const style = document.createElement("style");
 
     style.textContent = `
 
-      /* =================================================
-         GLOBAL MOTION
-      ================================================= */
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-
-      body {
-        perspective: 1600px;
-      }
-
+      /* ===================================================
+         GLOBAL
+      =================================================== */
 
       main {
         overflow-x: clip;
       }
 
 
-      /* =================================================
-         PAGE ENTRANCE
-      ================================================= */
-
-      body.ps-page-ready {
-        opacity: 1;
-      }
-
-
-      body.ps-page-loading {
-        overflow: hidden;
-      }
-
-
-      /* =================================================
-         NAVIGATION
-      ================================================= */
+      /* ===================================================
+         HEADER NAV BUTTON WAVE
+      =================================================== */
 
       .desktop-nav .nav-link,
       .mobile-nav .nav-link {
@@ -163,54 +46,84 @@
 
         transform-origin: center center;
 
-        transform-style: preserve-3d;
-
         will-change: transform;
 
         -webkit-tap-highlight-color: transparent;
 
         transition:
-          transform .18s ease,
-          box-shadow .18s ease,
-          background-color .18s ease;
+          transform 0.18s ease,
+          box-shadow 0.18s ease,
+          background-color 0.18s ease;
 
       }
 
+
+      /* -----------------------------------------------
+         DESKTOP HOVER WAVE
+      ----------------------------------------------- */
 
       @media (hover: hover) and (pointer: fine) {
 
         .desktop-nav .nav-link:hover {
 
+          animation:
+            navButtonWave 0.55s ease-in-out;
+
           transform:
             translateY(-3px)
-            scale(1.025);
+            scale(1.03);
 
-          z-index: 10;
+          z-index: 5;
 
         }
 
       }
 
 
-      .nav-link.nav-wave-active {
+      /* -----------------------------------------------
+         TOUCH / ACTIVE WAVE
+      ----------------------------------------------- */
+
+      .desktop-nav .nav-link.nav-wave-active,
+      .mobile-nav .nav-link.nav-wave-active {
 
         animation:
-          psNavWave .55s cubic-bezier(
-            .16,
-            1,
-            .3,
-            1
-          );
+          navButtonWave 0.55s ease-in-out;
+
+        transform:
+          translateY(-3px)
+          scale(1.03);
+
+        z-index: 5;
 
       }
 
 
-      @keyframes psNavWave {
+      /* -----------------------------------------------
+         GOLD SEND INQUIRY / CALL BUTTON
+      ----------------------------------------------- */
+
+      .desktop-nav .nav-call:hover,
+      .desktop-nav .nav-cta:hover,
+      .desktop-nav .nav-call.nav-wave-active,
+      .desktop-nav .nav-cta.nav-wave-active {
+
+        box-shadow:
+          0 10px 24px rgba(212, 175, 55, 0.28);
+
+      }
+
+
+      /* -----------------------------------------------
+         WAVE KEYFRAME
+      ----------------------------------------------- */
+
+      @keyframes navButtonWave {
 
         0% {
           transform:
             translateY(0)
-            rotateZ(0)
+            rotateZ(0deg)
             scale(1);
         }
 
@@ -223,16 +136,16 @@
 
         30% {
           transform:
-            translateY(-4px)
+            translateY(-3px)
             rotateZ(3deg)
-            scale(1.045);
+            scale(1.04);
         }
 
         45% {
           transform:
-            translateY(-3px)
-            rotateZ(-2deg)
-            scale(1.035);
+            translateY(-2px)
+            rotateZ(-2.5deg)
+            scale(1.03);
         }
 
         60% {
@@ -252,26 +165,30 @@
         100% {
           transform:
             translateY(0)
-            rotateZ(0)
+            rotateZ(0deg)
             scale(1);
         }
 
       }
 
 
-      /* =================================================
-         LOGO 3D
-      ================================================= */
+      /* ===================================================
+         LOGO 3D CONTAINER
+      =================================================== */
 
       .logo {
-
-        position: relative;
 
         perspective: 1000px;
 
         transform-style: preserve-3d;
 
+        display: flex;
+
+        align-items: center;
+
         cursor: pointer;
+
+        position: relative;
 
         -webkit-tap-highlight-color: transparent;
 
@@ -282,24 +199,21 @@
 
         transform-style: preserve-3d;
 
+        will-change: transform;
+
         transform-origin: center center;
 
-        will-change: transform;
+        transition:
+          transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+          filter 0.35s ease,
+          box-shadow 0.35s ease;
 
         backface-visibility: hidden;
 
-        transition:
-          transform .35s cubic-bezier(
-            .16,
-            1,
-            .3,
-            1
-          ),
-          filter .35s ease,
-          box-shadow .35s ease;
-
       }
 
+
+      /* Desktop logo hover */
 
       .logo:hover .logo-img {
 
@@ -308,15 +222,20 @@
           rotateX(8deg)
           rotateY(-12deg)
           translateZ(18px)
-          scale(1.07);
+          scale(1.08);
 
         filter:
           drop-shadow(
-            0 15px 22px rgba(0,0,0,.28)
+            0 12px 14px rgba(0, 0, 0, 0.30)
           );
+
+        box-shadow:
+          0 12px 28px rgba(0, 0, 0, 0.28);
 
       }
 
+
+      /* Logo press */
 
       .logo:active .logo-img {
 
@@ -325,31 +244,35 @@
           rotateX(-5deg)
           rotateY(8deg)
           translateZ(8px)
-          scale(.95);
+          scale(0.94);
 
       }
 
+
+      /* ===================================================
+         LOGO ACTIVE 3D STATE
+      =================================================== */
 
       .logo.logo-3d-active .logo-img {
 
         transform:
           perspective(800px)
-          rotateX(0)
-          rotateY(0)
-          translateZ(28px)
+          rotateX(0deg)
+          rotateY(0deg)
+          translateZ(25px)
           scale(1.12);
 
         filter:
           drop-shadow(
-            0 20px 35px rgba(0,0,0,.4)
+            0 18px 30px rgba(0, 0, 0, 0.38)
           );
 
       }
 
 
-      /* =================================================
+      /* ===================================================
          LOGO SHINE
-      ================================================= */
+      =================================================== */
 
       .logo::after {
 
@@ -357,31 +280,32 @@
 
         position: absolute;
 
-        width: 34px;
+        width: 35px;
 
-        height: 150%;
+        height: 140%;
+
+        top: -20%;
 
         left: -80px;
 
-        top: -25%;
-
         pointer-events: none;
-
-        opacity: 0;
-
-        transform: skewX(-20deg);
 
         background:
           linear-gradient(
             90deg,
             transparent,
-            rgba(255,255,255,.48),
+            rgba(255,255,255,0.45),
             transparent
           );
 
+        transform:
+          skewX(-20deg);
+
+        opacity: 0;
+
         transition:
-          left .7s ease,
-          opacity .2s ease;
+          left 0.6s ease,
+          opacity 0.2s ease;
 
       }
 
@@ -395,9 +319,9 @@
       }
 
 
-      /* =================================================
+      /* ===================================================
          LOGO LIGHTBOX
-      ================================================= */
+      =================================================== */
 
       .logo-lightbox {
 
@@ -405,32 +329,28 @@
 
         inset: 0;
 
-        z-index: 99999;
-
         display: flex;
 
         align-items: center;
 
         justify-content: center;
 
-        padding: 20px;
+        background:
+          rgba(5, 12, 30, 0.82);
+
+        backdrop-filter: blur(8px);
+
+        -webkit-backdrop-filter: blur(8px);
+
+        z-index: 99999;
 
         opacity: 0;
 
         visibility: hidden;
 
-        background:
-          rgba(5,12,30,.84);
-
-        backdrop-filter:
-          blur(12px);
-
-        -webkit-backdrop-filter:
-          blur(12px);
-
         transition:
-          opacity .3s ease,
-          visibility .3s ease;
+          opacity 0.3s ease,
+          visibility 0.3s ease;
 
       }
 
@@ -448,38 +368,37 @@
 
         position: relative;
 
-        width:
-          min(440px, 85vw);
+        width: min(420px, 82vw);
 
-        padding: 24px;
+        padding: 25px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
 
         transform:
-          perspective(1200px)
-          rotateX(-18deg)
-          rotateY(18deg)
-          scale(.72);
+          perspective(1000px)
+          rotateX(-15deg)
+          rotateY(15deg)
+          scale(0.7);
 
         opacity: 0;
 
         transition:
-          transform .6s cubic-bezier(
-            .16,
-            1,
-            .3,
-            1
-          ),
-          opacity .4s ease;
+          transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.4s ease;
 
       }
 
 
-      .logo-lightbox.open
-      .logo-lightbox-content {
+      .logo-lightbox.open .logo-lightbox-content {
 
         transform:
-          perspective(1200px)
-          rotateX(0)
-          rotateY(0)
+          perspective(1000px)
+          rotateX(0deg)
+          rotateY(0deg)
           scale(1);
 
         opacity: 1;
@@ -493,19 +412,21 @@
 
         width: 100%;
 
-        max-height: 72vh;
+        height: auto;
+
+        max-height: 70vh;
 
         object-fit: contain;
 
-        border-radius: 20px;
-
-        background: #000;
+        border-radius: 18px;
 
         box-shadow:
-          0 35px 100px rgba(0,0,0,.6);
+          0 30px 80px rgba(0, 0, 0, 0.55);
 
         transform:
-          translateZ(35px);
+          translateZ(30px);
+
+        background: #000;
 
       }
 
@@ -518,9 +439,27 @@
 
         right: 0;
 
-        width: 44px;
+        width: 42px;
 
-        height: 44px;
+        height: 42px;
+
+        border:
+          1px solid rgba(255,255,255,0.35);
+
+        border-radius: 50%;
+
+        background:
+          rgba(0,0,0,0.55);
+
+        color: white;
+
+        font-size: 28px;
+
+        line-height: 1;
+
+        cursor: pointer;
+
+        z-index: 2;
 
         display: flex;
 
@@ -528,30 +467,9 @@
 
         justify-content: center;
 
-        border:
-          1px solid rgba(
-            255,
-            255,
-            255,
-            .3
-          );
-
-        border-radius: 50%;
-
-        color: #fff;
-
-        background:
-          rgba(0,0,0,.6);
-
-        font-size: 28px;
-
-        cursor: pointer;
-
-        z-index: 5;
-
         transition:
-          transform .25s ease,
-          background .25s ease;
+          transform 0.2s ease,
+          background 0.2s ease;
 
       }
 
@@ -563,14 +481,14 @@
           scale(1.08);
 
         background:
-          rgba(201,162,77,.95);
+          rgba(212,175,55,0.9);
 
       }
 
 
-      /* =================================================
-         3D CARDS
-      ================================================= */
+      /* ===================================================
+         OTHER 3D CARDS
+      =================================================== */
 
       .m3d-card {
 
@@ -581,24 +499,37 @@
         will-change: transform;
 
         transition:
-          transform .16s ease-out,
-          box-shadow .3s ease,
-          border-color .3s ease;
+          transform 0.18s ease-out,
+          box-shadow 0.25s ease,
+          opacity 0.8s ease,
+          translate 0.8s ease,
+          rotate 0.8s ease !important;
 
       }
 
 
       .m3d-card.m3d-active {
 
-        z-index: 5;
-
         box-shadow:
-          0 30px 70px rgba(
-            24,
-            45,
-            99,
-            .22
-          );
+          0 30px 55px rgba(24, 45, 99, 0.30);
+
+        border-color:
+          #d4af37;
+
+        z-index: 2;
+
+      }
+
+
+      .m3d-hidden {
+
+        opacity: 0;
+
+        translate:
+          0 90px;
+
+        rotate:
+          1 0 0 40deg;
 
       }
 
@@ -609,8 +540,6 @@
 
         inset: 0;
 
-        z-index: 4;
-
         border-radius: inherit;
 
         pointer-events: none;
@@ -618,53 +547,21 @@
         opacity: 0;
 
         transition:
-          opacity .25s ease;
-
-        mix-blend-mode:
-          screen;
+          opacity 0.25s ease;
 
       }
 
 
-      .m3d-card.m3d-active
-      .m3d-glare {
+      .m3d-active > .m3d-glare {
 
         opacity: 1;
 
       }
 
 
-      /* =================================================
-         CARD DEPTH LAYER
-      ================================================= */
-
-      .m3d-card > * {
-
-        transform-style: preserve-3d;
-
-      }
-
-
-      .m3d-card .service-icon,
-      .m3d-card .why-icon {
-
-        transform:
-          translateZ(25px);
-
-      }
-
-
-      .m3d-card .property-card-img {
-
-        transform:
-          translateZ(12px);
-
-      }
-
-
-      /* =================================================
+      /* ===================================================
          SERVICE CTA
-      ================================================= */
+      =================================================== */
 
       .m3d-cta {
 
@@ -672,202 +569,160 @@
 
         margin-top: 14px;
 
+        font-weight: 700;
+
         color: #182d63;
 
-        font-weight: 800;
-
-        transform:
-          translateZ(20px);
-
         transition:
-          transform .3s ease;
+          translate 0.25s ease;
 
       }
 
 
-      .m3d-card.m3d-active
-      .m3d-cta {
+      .m3d-active .m3d-cta {
 
-        transform:
-          translateZ(30px)
-          translateX(8px);
+        translate:
+          8px 0;
 
       }
 
 
-      /* =================================================
-         FLOATING ICONS
-      ================================================= */
+      /* ===================================================
+         ICON MOTION
+      =================================================== */
 
       .service-icon,
       .why-icon {
 
-        transform-style: preserve-3d;
+        animation:
+          m3d-spin 5s ease-in-out infinite;
 
       }
 
 
-      /* =================================================
+      @keyframes m3d-spin {
+
+        0%,
+        60% {
+
+          transform:
+            perspective(300px)
+            rotateY(0deg);
+
+        }
+
+        100% {
+
+          transform:
+            perspective(300px)
+            rotateY(360deg);
+
+        }
+
+      }
+
+
+      /* ===================================================
          HERO
-      ================================================= */
-
-      .hero {
-
-        transform-style:
-          preserve-3d;
-
-      }
-
+      =================================================== */
 
       .hero-content {
 
-        transform-style:
-          preserve-3d;
-
-        will-change:
-          transform;
+        transition:
+          transform 0.2s ease-out;
 
       }
 
 
-      .hero-orb {
-
-        transform-style:
-          preserve-3d;
-
-        will-change:
-          transform;
-
-      }
-
-
-      /* =================================================
-         BUTTONS
-      ================================================= */
+      /* ===================================================
+         NORMAL BUTTONS
+      =================================================== */
 
       .btn {
 
-        transform-style:
-          preserve-3d;
-
-        will-change:
-          transform;
-
         transition:
-          transform .2s ease,
-          box-shadow .2s ease;
+          translate 0.2s ease,
+          box-shadow 0.2s ease;
 
       }
 
 
-      .btn:hover {
+      .btn:hover,
+      .btn:active {
 
-        transform:
-          translateY(-4px)
-          translateZ(8px);
+        translate:
+          0 -5px;
 
-      }
-
-
-      /* =================================================
-         MAGNETIC BUTTON
-      ================================================= */
-
-      .ps-magnetic {
-
-        will-change:
-          transform;
+        box-shadow:
+          0 12px 22px rgba(0,0,0,0.28);
 
       }
 
 
-      /* =================================================
-         GLOBAL POINTER LIGHT
-      ================================================= */
+      .hero .btn-gold {
 
-      .ps-pointer-light {
-
-        position: fixed;
-
-        width: 420px;
-
-        height: 420px;
-
-        left: 0;
-
-        top: 0;
-
-        z-index: -1;
-
-        pointer-events: none;
-
-        border-radius: 50%;
-
-        opacity: .07;
-
-        filter: blur(70px);
-
-        background:
-          radial-gradient(
-            circle,
-            #d4af37 0%,
-            transparent 68%
-          );
-
-        transform:
-          translate3d(
-            -50%,
-            -50%,
-            0
-          );
-
-        transition:
-          opacity .4s ease;
+        animation:
+          m3d-float 2.4s ease-in-out infinite;
 
       }
 
 
-      /* =================================================
-         SCROLL DEPTH
-      ================================================= */
+      @keyframes m3d-float {
 
-      .ps-scroll-depth {
+        0%,
+        100% {
 
-        transform:
-          translate3d(
-            0,
-            var(--ps-depth, 0px),
-            0
-          );
+          transform:
+            translateY(0);
 
-        will-change:
-          transform;
+        }
+
+        50% {
+
+          transform:
+            translateY(-8px);
+
+        }
+
+      }
+
+
+      /* ===================================================
+         WHATSAPP
+      =================================================== */
+
+      .whatsapp-fab {
+
+        animation:
+          m3d-pulse 1.8s infinite;
 
       }
 
 
-      /* =================================================
-         REDUCED MOTION
-      ================================================= */
+      @keyframes m3d-pulse {
 
-      .motion-reduced *,
-      .motion-reduced *::before,
-      .motion-reduced *::after {
+        0% {
 
-        animation-duration:
-          .01ms !important;
+          box-shadow:
+            0 0 0 0
+            rgba(37,211,102,0.7);
 
-        animation-iteration-count:
-          1 !important;
+        }
 
-        scroll-behavior:
-          auto !important;
+        100% {
 
-        transition-duration:
-          .01ms !important;
+          box-shadow:
+            0 0 0 20px
+            rgba(37,211,102,0);
+
+        }
 
       }
 
+
+      /* ===================================================
+         MOBILE
+      =================================================== */
 
       @media (max-width: 768px) {
 
@@ -886,7 +741,53 @@
         .logo-lightbox-content {
 
           width:
-            min(350px, 88vw);
+            min(340px, 82vw);
+
+        }
+
+
+        /* Mobile navigation wave */
+
+        .mobile-nav .nav-link {
+
+          transform-origin:
+            center center;
+
+        }
+
+
+        .mobile-nav .nav-link.nav-wave-active {
+
+          animation:
+            navButtonWave 0.55s ease-in-out;
+
+        }
+
+      }
+
+
+      /* ===================================================
+         REDUCED MOTION
+      =================================================== */
+
+      @media (prefers-reduced-motion: reduce) {
+
+        .logo-img,
+        .logo-lightbox-content,
+        .m3d-card,
+        .desktop-nav .nav-link,
+        .mobile-nav .nav-link {
+
+          transition: none !important;
+
+          animation: none !important;
+
+        }
+
+
+        .logo::after {
+
+          display: none;
 
         }
 
@@ -894,64 +795,132 @@
 
     `;
 
-
-    document.head.appendChild(
-      style
-    );
-
-  }
+    document.head.appendChild(style);
 
 
-  /* =======================================================
-     PAGE ENTRANCE
-  ======================================================= */
+    /* =====================================================
+       NAVIGATION BUTTON WAVE
+    ===================================================== */
 
-  function initPageEntrance() {
-
-    document.body.classList.add(
-      "ps-page-loading"
+    const navButtons = document.querySelectorAll(
+      ".desktop-nav .nav-link, .mobile-nav .nav-link"
     );
 
 
-    requestAnimationFrame(
-      function () {
+    navButtons.forEach(function (button) {
 
-        requestAnimationFrame(
-          function () {
+      /* -----------------------------------------------
+         MOUSE ENTER
+      ----------------------------------------------- */
 
-            document.body.classList.remove(
-              "ps-page-loading"
-            );
+      button.addEventListener(
+        "mouseenter",
+        function () {
 
-            document.body.classList.add(
-              "ps-page-ready"
-            );
-
+          if (reducedMotion) {
+            return;
           }
-        );
 
-      }
-    );
+          button.classList.remove(
+            "nav-wave-active"
+          );
 
-  }
+          /*
+            Force browser to restart animation
+            every time the mouse enters.
+          */
 
+          void button.offsetWidth;
 
-  /* =======================================================
-     NAVIGATION WAVE
-  ======================================================= */
+          button.classList.add(
+            "nav-wave-active"
+          );
 
-  function initNavigationWave() {
-
-    const navButtons =
-      document.querySelectorAll(
-        ".desktop-nav .nav-link, .mobile-nav .nav-link"
+        }
       );
 
 
-    navButtons.forEach(
-      function (button) {
+      /* -----------------------------------------------
+         MOUSE LEAVE
+      ----------------------------------------------- */
 
-        function triggerWave() {
+      button.addEventListener(
+        "mouseleave",
+        function () {
+
+          button.classList.remove(
+            "nav-wave-active"
+          );
+
+        }
+      );
+
+
+      /* -----------------------------------------------
+         TOUCH / POINTER DOWN
+      ----------------------------------------------- */
+
+      button.addEventListener(
+        "pointerdown",
+        function (event) {
+
+          if (reducedMotion) {
+            return;
+          }
+
+          /*
+            Only trigger the special touch
+            effect for touch/pen.
+          */
+
+          if (
+            event.pointerType === "touch" ||
+            event.pointerType === "pen"
+          ) {
+
+            button.classList.remove(
+              "nav-wave-active"
+            );
+
+            void button.offsetWidth;
+
+            button.classList.add(
+              "nav-wave-active"
+            );
+
+
+            /*
+              Remove after animation finishes.
+            */
+
+            setTimeout(
+              function () {
+
+                button.classList.remove(
+                  "nav-wave-active"
+                );
+
+              },
+              600
+            );
+
+          }
+
+        }
+      );
+
+
+      /* -----------------------------------------------
+         KEYBOARD ACCESSIBILITY
+      ----------------------------------------------- */
+
+      button.addEventListener(
+        "focus",
+        function () {
+
+          if (reducedMotion) {
+            return;
+          }
 
           button.classList.remove(
             "nav-wave-active"
@@ -964,132 +933,51 @@
           );
 
         }
+      );
 
 
-        button.addEventListener(
-          "mouseenter",
-          triggerWave
-        );
+      button.addEventListener(
+        "blur",
+        function () {
+
+          button.classList.remove(
+            "nav-wave-active"
+          );
+
+        }
+      );
+
+    });
 
 
-        button.addEventListener(
-          "focus",
-          triggerWave
-        );
-
-
-        button.addEventListener(
-          "mouseleave",
-          function () {
-
-            button.classList.remove(
-              "nav-wave-active"
-            );
-
-          }
-        );
-
-
-        button.addEventListener(
-          "blur",
-          function () {
-
-            button.classList.remove(
-              "nav-wave-active"
-            );
-
-          }
-        );
-
-
-        button.addEventListener(
-          "pointerdown",
-          function (event) {
-
-            if (
-              event.pointerType === "touch" ||
-              event.pointerType === "pen"
-            ) {
-
-              triggerWave();
-
-
-              window.setTimeout(
-                function () {
-
-                  button.classList.remove(
-                    "nav-wave-active"
-                  );
-
-                },
-                600
-              );
-
-            }
-
-          }
-        );
-
-      }
-    );
-
-  }
-
-
-  /* =======================================================
-     LOGO 3D
-  ======================================================= */
-
-  function initLogo3D() {
+    /* =====================================================
+       LOGO 3D + CLICK TO OPEN
+    ===================================================== */
 
     const headerLogo =
       document.querySelector(
         ".site-header .logo"
       );
 
-
     const footerLogo =
       document.querySelector(
         ".footer-brand"
       );
 
-
-    const logoTargets = [];
-
+    const logoContainers = [];
 
     if (headerLogo) {
-      logoTargets.push(
-        headerLogo
-      );
+      logoContainers.push(headerLogo);
     }
-
 
     if (footerLogo) {
-      logoTargets.push(
-        footerLogo
-      );
+      logoContainers.push(footerLogo);
     }
 
 
-    if (!logoTargets.length) {
-      return;
-    }
-
-
-    createLogoLightbox(
-      logoTargets
-    );
-
-  }
-
-
-  /* =======================================================
-     CREATE LOGO LIGHTBOX
-  ======================================================= */
-
-  function createLogoLightbox(
-    logoTargets
-  ) {
+    /* =====================================================
+       CREATE LOGO LIGHTBOX
+    ===================================================== */
 
     let lightbox =
       document.querySelector(
@@ -1100,23 +988,18 @@
     if (!lightbox) {
 
       lightbox =
-        document.createElement(
-          "div"
-        );
+        document.createElement("div");
 
       lightbox.className =
         "logo-lightbox";
 
-
       lightbox.innerHTML = `
 
-        <div
-          class="logo-lightbox-content"
-        >
+        <div class="logo-lightbox-content">
 
           <button
-            type="button"
             class="logo-lightbox-close"
+            type="button"
             aria-label="Close logo preview"
           >
             &times;
@@ -1125,12 +1008,11 @@
           <img
             src="images/logo.jpeg"
             alt="PS Properties & Construction Logo"
-          >
+          />
 
         </div>
 
       `;
-
 
       document.body.appendChild(
         lightbox
@@ -1139,7 +1021,7 @@
     }
 
 
-    const content =
+    const lightboxContent =
       lightbox.querySelector(
         ".logo-lightbox-content"
       );
@@ -1151,6 +1033,10 @@
       );
 
 
+    /* =====================================================
+       OPEN LOGO LIGHTBOX
+    ===================================================== */
+
     function openLogo() {
 
       lightbox.classList.add(
@@ -1160,8 +1046,42 @@
       document.body.style.overflow =
         "hidden";
 
+
+      if (!reducedMotion) {
+
+        lightboxContent.style.transform =
+          "perspective(1000px) " +
+          "rotateX(-12deg) " +
+          "rotateY(12deg) " +
+          "scale(0.7)";
+
+
+        requestAnimationFrame(
+          function () {
+
+            requestAnimationFrame(
+              function () {
+
+                lightboxContent.style.transform =
+                  "perspective(1000px) " +
+                  "rotateX(0deg) " +
+                  "rotateY(0deg) " +
+                  "scale(1)";
+
+              }
+            );
+
+          }
+        );
+
+      }
+
     }
 
+
+    /* =====================================================
+       CLOSE LOGO LIGHTBOX
+    ===================================================== */
 
     function closeLogo() {
 
@@ -1175,25 +1095,25 @@
     }
 
 
-    logoTargets.forEach(
-      function (logo) {
+    /* =====================================================
+       HEADER LOGO
+    ===================================================== */
 
-        const image =
-          logo.querySelector(
-            ".logo-img"
-          );
+    if (headerLogo) {
+
+      const logoImage =
+        headerLogo.querySelector(
+          ".logo-img"
+        );
 
 
-        if (!image) {
-          return;
-        }
-
+      if (logoImage) {
 
         /* -----------------------------------------------
-           POINTER 3D TRACKING
+           MOUSE 3D TRACKING
         ----------------------------------------------- */
 
-        logo.addEventListener(
+        headerLogo.addEventListener(
           "pointermove",
           function (event) {
 
@@ -1205,47 +1125,45 @@
 
 
             const rect =
-              logo.getBoundingClientRect();
+              headerLogo.getBoundingClientRect();
 
 
             const x =
-              (
-                event.clientX -
-                rect.left
-              ) /
+              (event.clientX - rect.left) /
               rect.width -
-              .5;
+              0.5;
 
 
             const y =
-              (
-                event.clientY -
-                rect.top
-              ) /
+              (event.clientY - rect.top) /
               rect.height -
-              .5;
+              0.5;
 
 
-            image.style.transform =
+            logoImage.style.transform =
               "perspective(900px)" +
               " rotateX(" +
-              (-y * 14) +
+              (-y * 16) +
               "deg)" +
               " rotateY(" +
-              (x * CONFIG.logoTilt) +
+              (x * 20) +
               "deg)" +
               " translateZ(20px)" +
-              " scale(1.07)";
+              " scale(1.08)";
 
           }
         );
 
 
-        logo.addEventListener(
+        /* -----------------------------------------------
+           RESET
+        ----------------------------------------------- */
+
+        headerLogo.addEventListener(
           "pointerleave",
           function () {
 
-            image.style.transform =
+            logoImage.style.transform =
               "";
 
           }
@@ -1253,10 +1171,10 @@
 
 
         /* -----------------------------------------------
-           CLICK
+           CLICK / TAP
         ----------------------------------------------- */
 
-        logo.addEventListener(
+        headerLogo.addEventListener(
           "click",
           function (event) {
 
@@ -1268,8 +1186,100 @@
         );
 
       }
-    );
 
+    }
+
+
+    /* =====================================================
+       FOOTER LOGO
+    ===================================================== */
+
+    if (footerLogo) {
+
+      const footerImage =
+        footerLogo.querySelector(
+          ".logo-img"
+        );
+
+
+      if (footerImage) {
+
+        footerLogo.style.cursor =
+          "pointer";
+
+
+        footerLogo.addEventListener(
+          "pointermove",
+          function (event) {
+
+            if (
+              event.pointerType !== "mouse"
+            ) {
+              return;
+            }
+
+
+            const rect =
+              footerLogo.getBoundingClientRect();
+
+
+            const x =
+              (event.clientX - rect.left) /
+              rect.width -
+              0.5;
+
+
+            const y =
+              (event.clientY - rect.top) /
+              rect.height -
+              0.5;
+
+
+            footerImage.style.transform =
+              "perspective(900px)" +
+              " rotateX(" +
+              (-y * 14) +
+              "deg)" +
+              " rotateY(" +
+              (x * 18) +
+              "deg)" +
+              " translateZ(15px)" +
+              " scale(1.06)";
+
+          }
+        );
+
+
+        footerLogo.addEventListener(
+          "pointerleave",
+          function () {
+
+            footerImage.style.transform =
+              "";
+
+          }
+        );
+
+
+        footerLogo.addEventListener(
+          "click",
+          function (event) {
+
+            event.preventDefault();
+
+            openLogo();
+
+          }
+        );
+
+      }
+
+    }
+
+
+    /* =====================================================
+       CLOSE EVENTS
+    ===================================================== */
 
     closeButton.addEventListener(
       "click",
@@ -1315,13 +1325,318 @@
     );
 
 
-    /* -----------------------------------------------
-       LIGHTBOX IMAGE 3D
-    ----------------------------------------------- */
+    /* =====================================================
+       PROPERTY / SERVICE / WHY CARDS
+    ===================================================== */
 
-    if (content) {
+    const cards =
+      document.querySelectorAll(
+        ".service-card, .why-card, .property-card"
+      );
 
-      content.addEventListener(
+
+    /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+
+    let observer = null;
+
+
+    if (
+      !reducedMotion &&
+      "IntersectionObserver" in window
+    ) {
+
+      observer =
+        new IntersectionObserver(
+          function (entries) {
+
+            let order = 0;
+
+
+            entries.forEach(
+              function (entry) {
+
+                if (
+                  !entry.isIntersecting
+                ) {
+                  return;
+                }
+
+
+                const card =
+                  entry.target;
+
+
+                observer.unobserve(
+                  card
+                );
+
+
+                setTimeout(
+                  function () {
+
+                    card.classList.remove(
+                      "m3d-hidden"
+                    );
+
+                  },
+                  150 * order++
+                );
+
+              }
+            );
+
+          },
+          {
+            threshold: 0.15
+          }
+        );
+
+    }
+
+
+    cards.forEach(
+      function (card) {
+
+        if (
+          card.parentElement
+        ) {
+
+          card.parentElement.style.perspective =
+            "1000px";
+
+        }
+
+
+        card.classList.add(
+          "m3d-card"
+        );
+
+
+        if (observer) {
+
+          card.classList.add(
+            "m3d-hidden"
+          );
+
+          observer.observe(
+            card
+          );
+
+        }
+
+
+        /* -----------------------------------------------
+           GLARE
+        ----------------------------------------------- */
+
+        const glare =
+          document.createElement(
+            "span"
+          );
+
+
+        glare.className =
+          "m3d-glare";
+
+
+        card.appendChild(
+          glare
+        );
+
+
+        /* -----------------------------------------------
+           3D TILT
+        ----------------------------------------------- */
+
+        function tilt(event) {
+
+          const box =
+            card.getBoundingClientRect();
+
+
+          const x =
+            (event.clientX - box.left) /
+            box.width -
+            0.5;
+
+
+          const y =
+            (event.clientY - box.top) /
+            box.height -
+            0.5;
+
+
+          card.classList.add(
+            "m3d-active"
+          );
+
+
+          card.style.transform =
+            "perspective(700px)" +
+            " translateY(-10px)" +
+            " rotateX(" +
+            (-y * 24) +
+            "deg)" +
+            " rotateY(" +
+            (x * 24) +
+            "deg)" +
+            " scale(1.06)";
+
+
+          glare.style.background =
+            "radial-gradient(" +
+            "circle at " +
+            ((x + 0.5) * 100) +
+            "% " +
+            ((y + 0.5) * 100) +
+            "%," +
+            "rgba(212,175,55,.35)," +
+            "transparent 60%)";
+
+        }
+
+
+        function reset() {
+
+          card.classList.remove(
+            "m3d-active"
+          );
+
+          card.style.transform =
+            "";
+
+        }
+
+
+        card.addEventListener(
+          "pointerdown",
+          tilt
+        );
+
+
+        card.addEventListener(
+          "pointermove",
+          tilt
+        );
+
+
+        card.addEventListener(
+          "pointerleave",
+          reset
+        );
+
+
+        card.addEventListener(
+          "pointercancel",
+          reset
+        );
+
+
+        /* -----------------------------------------------
+           SERVICE CARD CTA
+        ----------------------------------------------- */
+
+        if (
+          card.classList.contains(
+            "service-card"
+          )
+        ) {
+
+          const cta =
+            document.createElement(
+              "span"
+            );
+
+
+          cta.className =
+            "m3d-cta";
+
+
+          cta.textContent =
+            "Enquire now →";
+
+
+          card.appendChild(
+            cta
+          );
+
+
+          card.style.cursor =
+            "pointer";
+
+
+          card.tabIndex =
+            0;
+
+
+          card.setAttribute(
+            "role",
+            "link"
+          );
+
+
+          card.addEventListener(
+            "click",
+            function () {
+
+              window.location.href =
+                "inquiry.html";
+
+            }
+          );
+
+
+          card.addEventListener(
+            "keydown",
+            function (event) {
+
+              if (
+                event.key === "Enter"
+              ) {
+
+                window.location.href =
+                  "inquiry.html";
+
+              }
+
+            }
+          );
+
+        }
+
+      }
+    );
+
+
+    /* =====================================================
+       HERO 3D PARALLAX
+    ===================================================== */
+
+    const hero =
+      document.querySelector(
+        ".hero"
+      );
+
+
+    const content =
+      document.querySelector(
+        ".hero-content"
+      );
+
+
+    if (
+      hero &&
+      content &&
+      !reducedMotion
+    ) {
+
+      hero.style.overflow =
+        "hidden";
+
+
+      hero.addEventListener(
         "pointermove",
         function (event) {
 
@@ -1332,43 +1647,37 @@
           }
 
 
-          const rect =
-            content.getBoundingClientRect();
-
-
           const x =
-            (
-              event.clientX -
-              rect.left
-            ) /
-            rect.width -
-            .5;
+            event.clientX /
+            window.innerWidth -
+            0.5;
 
 
           const y =
-            (
-              event.clientY -
-              rect.top
-            ) /
-            rect.height -
-            .5;
+            event.clientY /
+            window.innerHeight -
+            0.5;
 
 
           content.style.transform =
-            "perspective(1200px)" +
+            "perspective(900px)" +
             " rotateX(" +
-            (-y * 8) +
+            (-y * 10) +
             "deg)" +
             " rotateY(" +
-            (x * 10) +
+            (x * 16) +
             "deg)" +
-            " scale(1.01)";
+            " translate(" +
+            (x * 30) +
+            "px," +
+            (y * 20) +
+            "px)";
 
         }
       );
 
 
-      content.addEventListener(
+      hero.addEventListener(
         "pointerleave",
         function () {
 
@@ -1378,760 +1687,54 @@
         }
       );
 
-    }
 
-  }
+      /* -----------------------------------------------
+         HERO VIDEO PARALLAX
+      ----------------------------------------------- */
 
-
-  /* =======================================================
-     3D CARDS
-  ======================================================= */
-
-  function init3DCards() {
-
-    const cards =
-      document.querySelectorAll(
-        ".service-card, " +
-        ".why-card, " +
-        ".property-card, " +
-        ".feature-card, " +
-        ".contact-info-card, " +
-        ".inquiry-card"
-      );
-
-
-    cards.forEach(
-      setup3DCard
-    );
-
-  }
-
-
-  /* =======================================================
-     SETUP INDIVIDUAL CARD
-  ======================================================= */
-
-  function setup3DCard(
-    card
-  ) {
-
-    if (
-      card.dataset.m3dInitialized ===
-      "true"
-    ) {
-
-      return;
-
-    }
-
-
-    card.dataset.m3dInitialized =
-      "true";
-
-
-    card.classList.add(
-      "m3d-card"
-    );
-
-
-    const glare =
-      document.createElement(
-        "span"
-      );
-
-
-    glare.className =
-      "m3d-glare";
-
-
-    card.appendChild(
-      glare
-    );
-
-
-    function tilt(event) {
-
-      if (
-        event.pointerType &&
-        event.pointerType !== "mouse"
-      ) {
-
-        return;
-
-      }
-
-
-      const rect =
-        card.getBoundingClientRect();
-
-
-      if (
-        !rect.width ||
-        !rect.height
-      ) {
-
-        return;
-
-      }
-
-
-      const x =
-        (
-          event.clientX -
-          rect.left
-        ) /
-        rect.width -
-        .5;
-
-
-      const y =
-        (
-          event.clientY -
-          rect.top
-        ) /
-        rect.height -
-        .5;
-
-
-      const rotateX =
-        -y *
-        CONFIG.cardTilt;
-
-
-      const rotateY =
-        x *
-        CONFIG.cardTilt;
-
-
-      card.classList.add(
-        "m3d-active"
-      );
-
-
-      card.style.transform =
-        "perspective(900px)" +
-        " translateY(-8px)" +
-        " rotateX(" +
-        rotateX +
-        "deg)" +
-        " rotateY(" +
-        rotateY +
-        "deg)" +
-        " scale(1.025)";
-
-
-      glare.style.background =
-        "radial-gradient(" +
-        "circle at " +
-        ((x + .5) * 100) +
-        "% " +
-        ((y + .5) * 100) +
-        "%, " +
-        "rgba(212,175,55,.28), " +
-        "transparent 58%)";
-
-    }
-
-
-    function reset() {
-
-      card.classList.remove(
-        "m3d-active"
-      );
-
-
-      card.style.transform =
-        "";
-
-    }
-
-
-    card.addEventListener(
-      "pointermove",
-      tilt
-    );
-
-
-    card.addEventListener(
-      "pointerleave",
-      reset
-    );
-
-
-    card.addEventListener(
-      "pointercancel",
-      reset
-    );
-
-  }
-
-
-  /* =======================================================
-     HERO PARALLAX
-  ======================================================= */
-
-  function initHeroParallax() {
-
-    const hero =
-      document.querySelector(
-        ".hero"
-      );
-
-
-    if (!hero) {
-      return;
-    }
-
-
-    const content =
-      hero.querySelector(
-        ".hero-content"
-      );
-
-
-    const video =
-      hero.querySelector(
-        ".hero-video, video"
-      );
-
-
-    const orbs =
-      hero.querySelectorAll(
-        ".hero-orb"
-      );
-
-
-    hero.addEventListener(
-      "pointermove",
-      function (event) {
-
-        if (
-          event.pointerType !== "mouse"
-        ) {
-
-          return;
-
-        }
-
-
-        const x =
-          event.clientX /
-          window.innerWidth -
-          .5;
-
-
-        const y =
-          event.clientY /
-          window.innerHeight -
-          .5;
-
-
-        if (content) {
-
-          content.style.transform =
-            "perspective(1200px)" +
-            " rotateX(" +
-            (-y * CONFIG.heroTilt) +
-            "deg)" +
-            " rotateY(" +
-            (x * 14) +
-            "deg)" +
-            " translate3d(" +
-            (x * 20) +
-            "px," +
-            (y * 15) +
-            "px,0)";
-
-        }
-
-
-        if (orbs.length) {
-
-          orbs.forEach(
-            function (orb, index) {
-
-              const depth =
-                (index + 1) *
-                8;
-
-
-              orb.style.transform =
-                "translate3d(" +
-                (x * depth) +
-                "px," +
-                (y * depth) +
-                "px,0)";
-
-            }
-          );
-
-        }
-
-      }
-    );
-
-
-    hero.addEventListener(
-      "pointerleave",
-      function () {
-
-        if (content) {
-
-          content.style.transform =
-            "";
-
-        }
-
-
-        orbs.forEach(
-          function (orb) {
-
-            orb.style.transform =
-              "";
-
-          }
-        );
-
-      }
-    );
-
-
-    /* -----------------------------------------------
-       HERO VIDEO SCROLL DEPTH
-    ----------------------------------------------- */
-
-    if (video) {
-
-      let ticking = false;
-
-
-      function updateVideoDepth() {
-
-        const rect =
-          hero.getBoundingClientRect();
-
-
-        const progress =
-          Math.max(
-            0,
-            Math.min(
-              1,
-              -rect.top /
-              Math.max(
-                1,
-                hero.offsetHeight
-              )
-            )
-          );
-
-
-        video.style.transform =
-          "scale(1.08) " +
-          "translate3d(0," +
-          (progress * 45) +
-          "px,0)";
-
-
-        ticking = false;
-
-      }
-
-
-      window.addEventListener(
-        "scroll",
-        function () {
-
-          if (!ticking) {
-
-            requestAnimationFrame(
-              updateVideoDepth
-            );
-
-            ticking = true;
-
-          }
-
-        },
-        {
-          passive: true
-        }
-      );
-
-    }
-
-  }
-
-
-  /* =======================================================
-     MAGNETIC BUTTONS
-  ======================================================= */
-
-  function initMagneticButtons() {
-
-    const buttons =
-      document.querySelectorAll(
-        ".btn, " +
-        ".nav-cta, " +
-        ".nav-call, " +
-        ".whatsapp-fab"
-      );
-
-
-    buttons.forEach(
-      function (button) {
-
-        button.classList.add(
-          "ps-magnetic"
+      const video =
+        hero.querySelector(
+          "video"
         );
 
 
-        button.addEventListener(
-          "pointermove",
-          function (event) {
+      if (video) {
 
-            if (
-              event.pointerType !== "mouse"
-            ) {
-
-              return;
-
-            }
-
-
-            const rect =
-              button.getBoundingClientRect();
-
-
-            const x =
-              event.clientX -
-              (
-                rect.left +
-                rect.width / 2
-              );
-
-
-            const y =
-              event.clientY -
-              (
-                rect.top +
-                rect.height / 2
-              );
-
-
-            button.style.transform =
-              "translate(" +
-              (
-                x *
-                CONFIG.magneticStrength
-              ) +
-              "px," +
-              (
-                y *
-                CONFIG.magneticStrength
-              ) +
-              "px)";
-
-          }
-        );
-
-
-        button.addEventListener(
-          "pointerleave",
+        window.addEventListener(
+          "scroll",
           function () {
 
-            button.style.transform =
-              "";
+            if (
+              window.scrollY <
+              hero.offsetHeight * 1.5
+            ) {
 
+              video.style.translate =
+                "0 " +
+                window.scrollY * 0.3 +
+                "px";
+
+            }
+
+          },
+          {
+            passive: true
           }
         );
 
       }
-    );
-
-  }
-
-
-  /* =======================================================
-     SCROLL DEPTH
-  ======================================================= */
-
-  function initScrollDepth() {
-
-    const elements =
-      document.querySelectorAll(
-        ".section, " +
-        ".page-hero, " +
-        ".about-image, " +
-        ".cta-section"
-      );
-
-
-    elements.forEach(
-      function (element) {
-
-        element.classList.add(
-          "ps-scroll-depth"
-        );
-
-      }
-    );
-
-
-    let ticking =
-      false;
-
-
-    function updateDepth() {
-
-      const viewportHeight =
-        window.innerHeight;
-
-
-      elements.forEach(
-        function (element) {
-
-          const rect =
-            element.getBoundingClientRect();
-
-
-          const center =
-            rect.top +
-            rect.height / 2;
-
-
-          const distance =
-            center -
-            viewportHeight / 2;
-
-
-          const depth =
-            Math.max(
-              -25,
-              Math.min(
-                25,
-                distance *
-                CONFIG.scrollParallax
-              )
-            );
-
-
-          element.style.setProperty(
-            "--ps-depth",
-            depth + "px"
-          );
-
-        }
-      );
-
-
-      ticking = false;
 
     }
 
-
-    window.addEventListener(
-      "scroll",
-      function () {
-
-        if (!ticking) {
-
-          requestAnimationFrame(
-            updateDepth
-          );
-
-          ticking = true;
-
-        }
-
-      },
-      {
-        passive: true
-      }
-    );
-
-
-    updateDepth();
-
   }
 
 
   /* =======================================================
-     DYNAMIC PROPERTY CARDS
-  ======================================================= */
-
-  function initDynamicCards() {
-
-    const grid =
-      document.querySelector(
-        "#featuredGrid, " +
-        "#propertyGrid, " +
-        ".properties-grid"
-      );
-
-
-    if (!grid) {
-      return;
-    }
-
-
-    const observer =
-      new MutationObserver(
-        function (mutations) {
-
-          mutations.forEach(
-            function (mutation) {
-
-              mutation.addedNodes.forEach(
-                function (node) {
-
-                  if (
-                    node.nodeType !==
-                    Node.ELEMENT_NODE
-                  ) {
-
-                    return;
-
-                  }
-
-
-                  const cards =
-                    node.matches &&
-                    node.matches(
-                      ".property-card"
-                    )
-                      ? [node]
-                      : node.querySelectorAll
-                        ? node.querySelectorAll(
-                            ".property-card"
-                          )
-                        : [];
-
-
-                  cards.forEach(
-                    setup3DCard
-                  );
-
-                }
-              );
-
-            }
-          );
-
-        }
-      );
-
-
-    observer.observe(
-      grid,
-      {
-        childList: true,
-        subtree: true
-      }
-    );
-
-  }
-
-
-  /* =======================================================
-     GLOBAL POINTER LIGHT
-  ======================================================= */
-
-  function initGlobalPointerGlow() {
-
-    const glow =
-      document.createElement(
-        "div"
-      );
-
-
-    glow.className =
-      "ps-pointer-light";
-
-
-    document.body.appendChild(
-      glow
-    );
-
-
-    let x =
-      window.innerWidth / 2;
-
-
-    let y =
-      window.innerHeight / 2;
-
-
-    let targetX =
-      x;
-
-
-    let targetY =
-      y;
-
-
-    document.addEventListener(
-      "pointermove",
-      function (event) {
-
-        if (
-          event.pointerType !== "mouse"
-        ) {
-
-          return;
-
-        }
-
-
-        targetX =
-          event.clientX;
-
-
-        targetY =
-          event.clientY;
-
-      }
-    );
-
-
-    function animateGlow() {
-
-      x +=
-        (targetX - x) *
-        .08;
-
-
-      y +=
-        (targetY - y) *
-        .08;
-
-
-      glow.style.left =
-        x + "px";
-
-
-      glow.style.top =
-        y + "px";
-
-
-      requestAnimationFrame(
-        animateGlow
-      );
-
-    }
-
-
-    animateGlow();
-
-  }
-
-
-  /* =======================================================
-     START
+     START AFTER DOM LOAD
   ======================================================= */
 
   if (
-    document.readyState ===
-    "loading"
+    document.readyState === "loading"
   ) {
 
     document.addEventListener(

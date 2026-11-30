@@ -1,960 +1,146 @@
-/* ============================================================
-   PS PROPERTIES & CONSTRUCTION
-   MAIN WEBSITE SCRIPT
-   Features:
-   - 3D page entrance
-   - 3D property card tilt
-   - 3D mouse-follow depth
-   - Scroll reveal animations
-   - Sticky header
-   - Mobile navigation
-   - Property search and filters
-   - Quick search buttons
-   - Property detail modal
-   - WhatsApp inquiry form
-   - Animated property counter
-   - 3D logo interaction
-   - Magnetic buttons
-   - Hero parallax
-   - Smooth micro-interactions
-   - Accessibility / reduced-motion support
-============================================================ */
+// ─────────────────────────────────────────────
+//  MAIN SCRIPT — Navigation, search, listings, modal, inquiry
+// ─────────────────────────────────────────────
 
-(() => {
-  "use strict";
+document.addEventListener('DOMContentLoaded', () => {
 
-  /* ============================================================
-     1. WEBSITE SETTINGS
-  ============================================================ */
-
-  const SITE = {
-    brand: "PS Properties & Construction",
-    whatsapp: "919520955695",
-    fallbackImage: "images/placeholder.jpg"
-  };
-
-  const properties = Array.isArray(window.PROPERTIES)
-    ? window.PROPERTIES
-    : [];
-
-  const $ = (selector, parent = document) =>
-    parent.querySelector(selector);
-
-  const $$ = (selector, parent = document) =>
-    [...parent.querySelectorAll(selector)];
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  const finePointer = window.matchMedia(
-    "(hover: hover) and (pointer: fine)"
-  ).matches;
+  // ── Copyright year ──
+  document.querySelectorAll('#year').forEach(el => {
+    el.textContent = new Date().getFullYear();
+  });
 
 
-  /* ============================================================
-     2. BASIC HELPERS
-  ============================================================ */
+  // ── Scroll header shadow ──
+  const header = document.getElementById('siteHeader');
 
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => {
-      const entities = {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      };
-
-      return entities[character];
-    });
-  }
-
-
-  function normalise(value) {
-    return String(value ?? "")
-      .trim()
-      .toLowerCase();
-  }
-
-
-  function safeImage(image) {
-    return escapeHTML(
-      image || SITE.fallbackImage
-    );
-  }
-
-
-  function getWhatsAppURL(message = "") {
-    const base =
-      `https://wa.me/${SITE.whatsapp}`;
-
-    return message
-      ? `${base}?text=${encodeURIComponent(message)}`
-      : base;
-  }
-
-
-  function openWhatsApp(message) {
-    window.open(
-      getWhatsAppURL(message),
-      "_blank",
-      "noopener,noreferrer"
-    );
-  }
-
-
-  /* ============================================================
-     3. PAGE LOADER — 3D ENTRANCE
-  ============================================================ */
-
-  function initPageLoader() {
-
-    const loader =
-      $("#pageLoader");
-
-    if (!loader) return;
-
-
-    document.body.classList.add(
-      "page-loading"
-    );
-
-
-    let removed = false;
-
-
-    const removeLoader = () => {
-
-      if (removed) return;
-
-      removed = true;
-
-      loader.classList.add(
-        "loader-hidden"
-      );
-
-      loader.setAttribute(
-        "aria-hidden",
-        "true"
-      );
-
-      document.body.classList.remove(
-        "page-loading"
-      );
-
-
-      window.setTimeout(() => {
-
-        if (loader.parentNode) {
-          loader.remove();
-        }
-
-      }, reducedMotion ? 0 : 800);
-    };
-
-
-    if (document.readyState === "complete") {
-
-      window.setTimeout(
-        removeLoader,
-        reducedMotion ? 0 : 500
-      );
-
-    } else {
-
-      window.addEventListener(
-        "load",
-        () => {
-
-          window.setTimeout(
-            removeLoader,
-            reducedMotion ? 0 : 500
-          );
-
-        },
-        { once: true }
-      );
-
-    }
-
-
-    /*
-      Safety fallback.
-      The loader can never remain on screen forever.
-    */
-
-    window.setTimeout(
-      removeLoader,
-      3500
-    );
-  }
-
-
-  /* ============================================================
-     4. STICKY HEADER
-  ============================================================ */
-
-  function initHeader() {
-
-    const header =
-      $("#siteHeader") ||
-      $(".site-header");
-
-    if (!header) return;
-
-
-    const updateHeader = () => {
-
+  if (header) {
+    window.addEventListener('scroll', () => {
       header.classList.toggle(
-        "scrolled",
+        'scrolled',
         window.scrollY > 40
       );
-
-    };
-
-
-    updateHeader();
-
-
-    window.addEventListener(
-      "scroll",
-      updateHeader,
-      {
-        passive: true
-      }
-    );
+    }, { passive: true });
   }
 
 
-  /* ============================================================
-     5. MOBILE NAVIGATION
-  ============================================================ */
+  // ── Mobile hamburger ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
 
-  function initMobileNavigation() {
+  if (hamburger && mobileNav) {
 
-    const hamburger =
-      $("#hamburger");
+    hamburger.addEventListener('click', () => {
 
-    const mobileNav =
-      $("#mobileNav");
+      const open = !mobileNav.hidden;
 
+      mobileNav.hidden = open;
 
-    if (!hamburger || !mobileNav) {
-      return;
-    }
-
-
-    function closeMenu() {
-
-      hamburger.classList.remove(
-        "active"
-      );
+      hamburger.classList.toggle('open', !open);
 
       hamburger.setAttribute(
-        "aria-expanded",
-        "false"
+        'aria-expanded',
+        String(!open)
       );
 
-      mobileNav.classList.remove(
-        "open"
-      );
+    });
 
+  }
+
+
+  // Close the mobile menu after a link is tapped
+  mobileNav?.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
       mobileNav.hidden = true;
-    }
+      hamburger?.classList.remove('open');
+      hamburger?.setAttribute('aria-expanded', 'false');
+    });
+  });
 
 
-    function toggleMenu() {
+  // ── Homepage search form ──
+  const searchForm = document.getElementById('searchForm');
 
-      const isOpen =
-        hamburger.getAttribute(
-          "aria-expanded"
-        ) === "true";
+  if (searchForm) {
 
+    searchForm.addEventListener('submit', (e) => {
 
-      if (isOpen) {
+      e.preventDefault();
 
-        closeMenu();
+      const fd = new FormData(searchForm);
 
-        return;
+      const params = new URLSearchParams();
 
-      }
+      ['purpose', 'type', 'budget'].forEach(k => {
 
+        const v = fd.get(k);
 
-      hamburger.classList.add(
-        "active"
-      );
-
-      hamburger.setAttribute(
-        "aria-expanded",
-        "true"
-      );
-
-      mobileNav.hidden = false;
-
-
-      requestAnimationFrame(() => {
-
-        mobileNav.classList.add(
-          "open"
-        );
+        if (v) {
+          params.set(k, v);
+        }
 
       });
 
-    }
+      window.location.href =
+        'properties.html' +
+        (params.toString() ? '?' + params.toString() : '');
 
+    });
 
-    hamburger.addEventListener(
-      "click",
-      toggleMenu
-    );
-
-
-    $$(".nav-link", mobileNav)
-      .forEach(link => {
-
-        link.addEventListener(
-          "click",
-          closeMenu
-        );
-
-      });
-
-
-    document.addEventListener(
-      "click",
-      event => {
-
-        if (
-          !mobileNav.hidden &&
-          !mobileNav.contains(event.target) &&
-          !hamburger.contains(event.target)
-        ) {
-
-          closeMenu();
-
-        }
-
-      }
-    );
-
-
-    document.addEventListener(
-      "keydown",
-      event => {
-
-        if (
-          event.key === "Escape"
-        ) {
-
-          closeMenu();
-
-        }
-
-      }
-    );
-
-
-    window.addEventListener(
-      "resize",
-      () => {
-
-        if (
-          window.innerWidth > 1200
-        ) {
-
-          closeMenu();
-
-        }
-
-      }
-    );
   }
 
 
-  /* ============================================================
-     6. SCROLL REVEAL ANIMATIONS
-  ============================================================ */
+  // ── Build a property card HTML ──
+  function buildCard(p) {
 
-  function initScrollReveal() {
+    const specs = [];
 
-    const revealElements =
-      $$(".reveal");
-
-
-    if (!revealElements.length) {
-      return;
-    }
-
-
-    /*
-      Respect the user's system accessibility
-      preference.
-    */
-
-    if (
-      !("IntersectionObserver" in window) ||
-      reducedMotion
-    ) {
-
-      revealElements.forEach(
-        element => {
-
-          element.classList.add(
-            "is-visible"
-          );
-
-        }
+    if (p.area) {
+      specs.push(
+        `<span class="spec">&#9638; ${p.area}</span>`
       );
-
-      return;
     }
 
-
-    const observer =
-      new IntersectionObserver(
-        (entries, currentObserver) => {
-
-          entries.forEach(entry => {
-
-            if (
-              !entry.isIntersecting
-            ) {
-              return;
-            }
-
-
-            entry.target.classList.add(
-              "is-visible"
-            );
-
-
-            currentObserver.unobserve(
-              entry.target
-            );
-
-          });
-
-        },
-        {
-          threshold: 0.12,
-          rootMargin:
-            "0px 0px -45px 0px"
-        }
+    if (p.bedrooms) {
+      specs.push(
+        `<span class="spec">&#127968; ${p.bedrooms} Bed</span>`
       );
-
-
-    revealElements.forEach(
-      element => {
-
-        observer.observe(
-          element
-        );
-
-      }
-    );
-  }
-
-
-  /* ============================================================
-     7. 3D PROPERTY CARD MOTION
-  ============================================================ */
-
-  function initPropertyCardMotion() {
-
-    if (
-      !finePointer ||
-      reducedMotion
-    ) {
-      return;
     }
 
-
-    const maxRotate = 6;
-
-
-    document.addEventListener(
-      "pointermove",
-      event => {
-
-        const card =
-          event.target.closest(
-            ".property-card"
-          );
-
-
-        if (!card) return;
-
-
-        const bounds =
-          card.getBoundingClientRect();
-
-
-        /*
-          Ignore cards which are completely
-          outside the viewport.
-        */
-
-        if (
-          bounds.bottom < 0 ||
-          bounds.top > window.innerHeight
-        ) {
-          return;
-        }
-
-
-        const x =
-          event.clientX -
-          bounds.left;
-
-
-        const y =
-          event.clientY -
-          bounds.top;
-
-
-        const centerX =
-          bounds.width / 2;
-
-
-        const centerY =
-          bounds.height / 2;
-
-
-        let rotateY =
-          ((x - centerX) /
-            centerX) *
-          maxRotate;
-
-
-        let rotateX =
-          ((centerY - y) /
-            centerY) *
-          maxRotate;
-
-
-        /*
-          Prevent extreme values.
-        */
-
-        rotateX =
-          Math.max(
-            -maxRotate,
-            Math.min(
-              maxRotate,
-              rotateX
-            )
-          );
-
-
-        rotateY =
-          Math.max(
-            -maxRotate,
-            Math.min(
-              maxRotate,
-              rotateY
-            )
-          );
-
-
-        card.style.transform = `
-          perspective(1000px)
-          rotateX(${rotateX}deg)
-          rotateY(${rotateY}deg)
-          translateY(-7px)
-          scale3d(1.015, 1.015, 1.015)
-        `;
-
-
-        /*
-          Dynamic light position.
-          CSS can use these variables for a shine.
-        */
-
-        card.style.setProperty(
-          "--mouse-x",
-          `${x}px`
-        );
-
-        card.style.setProperty(
-          "--mouse-y",
-          `${y}px`
-        );
-
-
-        card.style.boxShadow =
-          "0 25px 55px rgba(0,0,0,.16)";
-
-      }
-    );
-
-
-    document.addEventListener(
-      "pointerout",
-      event => {
-
-        const card =
-          event.target.closest(
-            ".property-card"
-          );
-
-
-        if (!card) return;
-
-
-        if (
-          event.relatedTarget &&
-          card.contains(
-            event.relatedTarget
-          )
-        ) {
-          return;
-        }
-
-
-        card.style.transform =
-          "";
-
-
-        card.style.boxShadow =
-          "";
-
-      }
-    );
-  }
-
-
-  /* ============================================================
-     8. HOMEPAGE PROPERTY SEARCH
-  ============================================================ */
-
-  function initHomepageSearch() {
-
-    const searchForm =
-      $("#searchForm") ||
-      $("form[data-property-search]");
-
-
-    if (!searchForm) {
-      return;
-    }
-
-
-    searchForm.addEventListener(
-      "submit",
-      event => {
-
-        event.preventDefault();
-
-
-        const purpose =
-          $('[name="purpose"]',
-            searchForm)?.value ||
-          $("#search-purpose")?.value ||
-          "";
-
-
-        const type =
-          $('[name="type"]',
-            searchForm)?.value ||
-          $("#search-type")?.value ||
-          "";
-
-
-        const budget =
-          $('[name="budget"]',
-            searchForm)?.value ||
-          $("#search-budget")?.value ||
-          "";
-
-
-        const params =
-          new URLSearchParams();
-
-
-        if (
-          purpose &&
-          purpose !== "all"
-        ) {
-
-          params.set(
-            "purpose",
-            purpose
-          );
-
-        }
-
-
-        if (
-          type &&
-          type !== "all"
-        ) {
-
-          params.set(
-            "type",
-            type
-          );
-
-        }
-
-
-        if (
-          budget &&
-          budget !== "all"
-        ) {
-
-          params.set(
-            "budget",
-            budget
-          );
-
-        }
-
-
-        const query =
-          params.toString();
-
-
-        window.location.href =
-          query
-            ? `properties.html?${query}`
-            : "properties.html";
-
-      }
-    );
-  }
-
-
-  /* ============================================================
-     9. PROPERTY PRICE CONVERSION
-  ============================================================ */
-
-  function priceNumber(price) {
-
-    if (
-      typeof price === "number"
-    ) {
-
-      return price;
-
-    }
-
-
-    const value =
-      normalise(price)
-        .replace(/,/g, "")
-        .replace(/₹/g, "")
-        .replace(
-          /\/month|per month|monthly/g,
-          ""
-        )
-        .trim();
-
-
-    const number =
-      parseFloat(
-        value.replace(
-          /[^\d.]/g,
-          ""
-        )
+    if (p.bathrooms) {
+      specs.push(
+        `<span class="spec">&#128704; ${p.bathrooms} Bath</span>`
       );
-
-
-    if (
-      !Number.isFinite(number)
-    ) {
-
-      return 0;
-
     }
-
-
-    if (
-      /\b(cr|crore|crores)\b/
-        .test(value)
-    ) {
-
-      return number *
-        10000000;
-
-    }
-
-
-    if (
-      /\b(l|lac|lakh|lakhs)\b/
-        .test(value)
-    ) {
-
-      return number *
-        100000;
-
-    }
-
-
-    if (
-      /\bk\b/.test(value)
-    ) {
-
-      return number *
-        1000;
-
-    }
-
-
-    return number;
-  }
-
-
-  /* ============================================================
-     10. PROPERTY CARD DESIGN
-  ============================================================ */
-
-  function buildCard(property) {
-
-    const id =
-      escapeHTML(
-        property.id
-      );
-
-
-    const title =
-      escapeHTML(
-        property.title
-      );
-
-
-    const location =
-      escapeHTML(
-        property.location
-      );
-
-
-    const price =
-      escapeHTML(
-        property.price
-      );
-
-
-    const area =
-      escapeHTML(
-        property.area
-      );
-
-
-    const type =
-      escapeHTML(
-        property.type
-      );
-
-
-    const status =
-      normalise(
-        property.status
-      );
-
-
-    const image =
-      safeImage(
-        property.image
-      );
-
-
-    const statusLabel =
-      status === "rent"
-        ? "For Rent"
-        : "For Sale";
-
-
-    const isSample =
-      property.isSample
-        ? `<span class="sample-badge">
-             Sample Listing
-           </span>`
-        : "";
-
-
-    const specifications =
-      [];
-
-
-    if (
-      property.bedrooms !== null &&
-      property.bedrooms !== undefined
-    ) {
-
-      specifications.push(`
-        <span class="property-spec">
-          <i class="fa-solid fa-bed"></i>
-          ${escapeHTML(
-            property.bedrooms
-          )} Beds
-        </span>
-      `);
-
-    }
-
-
-    if (
-      property.bathrooms !== null &&
-      property.bathrooms !== undefined
-    ) {
-
-      specifications.push(`
-        <span class="property-spec">
-          <i class="fa-solid fa-bath"></i>
-          ${escapeHTML(
-            property.bathrooms
-          )} Baths
-        </span>
-      `);
-
-    }
-
-
-    if (area) {
-
-      specifications.push(`
-        <span class="property-spec">
-          <i class="fa-solid fa-ruler-combined"></i>
-          ${area}
-        </span>
-      `);
-
-    }
-
 
     return `
-
       <article
-        class="property-card reveal"
-        data-property-id="${id}"
+        class="property-card"
+        data-id="${p.id}"
         tabindex="0"
-        aria-label="View details for ${title}"
-      >
+        role="button"
+        aria-label="View details for ${p.title}">
 
         <div class="property-card-img">
 
           <img
-            src="${image}"
-            alt="${title}"
+            src="${p.image}"
+            alt="${p.title}"
             loading="lazy"
-            onerror="
-              this.onerror=null;
-              this.src='${SITE.fallbackImage}'
-            "
-          >
+            width="400"
+            height="192"
+            onerror="this.onerror=null;this.src='images/placeholder.jpg'">
 
+          <div class="property-badges">
 
-          <div class="property-card-shine"></div>
-
-
-          <div class="property-card-badges">
-
-            <span class="property-badge ${status}">
-              ${statusLabel}
+            <span class="badge badge-${p.status}">
+              ${p.status === 'sale' ? 'Sale' : 'Rent'}
             </span>
 
-            ${isSample}
+            ${
+              p.isSample
+                ? '<span class="badge badge-sample">Sample</span>'
+                : ''
+            }
 
           </div>
 
@@ -963,1229 +149,351 @@
 
         <div class="property-card-body">
 
-          <div class="property-card-top">
+          <h3>${p.title}</h3>
 
-            <span class="property-type">
-              ${type}
-            </span>
-
-          </div>
-
-
-          <h3 class="property-card-title">
-            ${title}
-          </h3>
-
-
-          <p class="property-card-location">
-
-            <i class="fa-solid fa-location-dot"></i>
-
-            ${location}
-
+          <p class="property-location">
+            &#128205; ${p.location}
           </p>
 
+          <p class="property-price">
+            ${p.price}
+          </p>
 
-          <div class="property-card-price">
-            ${price}
+          <div class="property-specs">
+            ${specs.join('')}
           </div>
-
-
-          <div class="property-card-meta">
-            ${specifications.join("")}
-          </div>
-
 
           <button
-            type="button"
             class="btn btn-gold view-btn"
-            data-id="${id}"
-            aria-label="View details for ${title}"
-          >
-
-            View Details
-
-            <i class="fa-solid fa-arrow-right"></i>
-
+            data-id="${p.id}">
+            View Details &#8594;
           </button>
 
         </div>
 
       </article>
-
     `;
   }
 
 
-  /* ============================================================
-     11. RENDER PROPERTY GRIDS
-  ============================================================ */
+  // ── Featured grid (homepage) ──
+  const featuredGrid =
+    document.getElementById('featuredGrid');
 
-  function renderPropertyGrid(
-    container,
-    items
+  if (
+    featuredGrid &&
+    typeof PROPERTIES !== 'undefined'
   ) {
 
-    if (!container) {
-      return;
-    }
-
-
-    container.innerHTML =
-      items
+    featuredGrid.innerHTML =
+      PROPERTIES
+        .slice(0, 4)
         .map(buildCard)
-        .join("");
-
-
-    /*
-      Give the browser one frame to paint
-      before revealing cards.
-    */
-
-    requestAnimationFrame(() => {
-
-      $$(".reveal", container)
-        .forEach(
-          (element, index) => {
-
-            if (reducedMotion) {
-
-              element.classList.add(
-                "is-visible"
-              );
-
-              return;
-
-            }
-
-
-            window.setTimeout(
-              () => {
-
-                element.classList.add(
-                  "is-visible"
-                );
-
-              },
-              Math.min(
-                index * 65,
-                450
-              )
-            );
-
-          }
-        );
-
-    });
+        .join('');
 
   }
 
 
-  function renderFeaturedProperties() {
+  // ── Properties page grid ──
+  const propertiesGrid =
+    document.getElementById('propertiesGrid');
 
-    const featuredGrid =
-      $("#featuredGrid") ||
-      $("#featuredProperties");
+  const noResults =
+    document.getElementById('noResults');
 
 
-    if (!featuredGrid) {
-      return;
+  function renderGrid(list) {
+
+    if (!propertiesGrid) return;
+
+    if (list.length === 0) {
+
+      propertiesGrid.innerHTML = '';
+
+      if (noResults) {
+        noResults.hidden = false;
+      }
+
+    } else {
+
+      propertiesGrid.innerHTML =
+        list.map(buildCard).join('');
+
+      if (noResults) {
+        noResults.hidden = true;
+      }
+
     }
 
+    attachCardListeners();
 
-    renderPropertyGrid(
-      featuredGrid,
-      properties.slice(0, 4)
-    );
   }
 
 
-  /* ============================================================
-     12. PROPERTY FILTERS
-  ============================================================ */
+  // Turns "₹45,00,000", "₹45 Lakh" or "₹1.2 Crore" into a plain number
+  function priceNumber(text) {
+    const t = String(text).toLowerCase().replace(/,/g, '');
+    const n = parseFloat((t.match(/\d+(\.\d+)?/) || [])[0]);
+    if (/crore|\bcr\b|\dcr\b/.test(t)) return n * 10000000;
+    if (/lakh|lac|\dl\b/.test(t)) return n * 100000;
+    return n;
+  }
 
+  // Budget ranges: [listing status, test]
   const BUDGETS = {
-
-    "under-10l": {
-      min: 0,
-      max: 1000000,
-      purpose: "sale"
-    },
-
-
-    "10l-25l": {
-      min: 1000000,
-      max: 2500000,
-      purpose: "sale"
-    },
-
-
-    "25l-50l": {
-      min: 2500000,
-      max: 5000000,
-      purpose: "sale"
-    },
-
-
-    "50l-1cr": {
-      min: 5000000,
-      max: 10000000,
-      purpose: "sale"
-    },
-
-
-    "above-1cr": {
-      min: 10000000,
-      max: Infinity,
-      purpose: "sale"
-    },
-
-
-    "under-10k": {
-      min: 0,
-      max: 10000,
-      purpose: "rent"
-    },
-
-
-    "10k-20k": {
-      min: 10000,
-      max: 20000,
-      purpose: "rent"
-    },
-
-
-    "above-20k": {
-      min: 20000,
-      max: Infinity,
-      purpose: "rent"
-    }
-
+    'under-10l': ['sale', n => n < 1000000],
+    '10l-25l':   ['sale', n => n >= 1000000 && n <= 2500000],
+    '25l-50l':   ['sale', n => n >= 2500000 && n <= 5000000],
+    '50l-1cr':   ['sale', n => n >= 5000000 && n <= 10000000],
+    'above-1cr': ['sale', n => n > 10000000],
+    'under-10k': ['rent', n => n < 10000],
+    '10k-20k':   ['rent', n => n >= 10000 && n <= 20000],
+    'above-20k': ['rent', n => n > 20000]
   };
 
 
-  function initPropertyFilters() {
+  function getFiltered() {
 
-    const grid =
-      $("#propertiesGrid");
+    const purpose =
+      document.getElementById('f-purpose')?.value || '';
 
+    const type =
+      document.getElementById('f-type')?.value || '';
 
-    if (!grid) {
-      return;
-    }
+    const budget =
+      document.getElementById('f-budget')?.value || '';
 
+    return PROPERTIES.filter(p => {
 
-    const purposeSelect =
-      $("#f-purpose");
-
-
-    const typeSelect =
-      $("#f-type");
-
-
-    const budgetSelect =
-      $("#f-budget");
-
-
-    const applyButton =
-      $("#applyFilters");
-
-
-    const clearButton =
-      $("#clearFilters");
-
-
-    const noResults =
-      $("#noResults");
-
-
-    const propertyCount =
-      $("#propertyCount");
-
-
-    function updateCount(count) {
-
-      if (!propertyCount) {
-        return;
+      if (BUDGETS[budget]) {
+        const [status, fits] = BUDGETS[budget];
+        if (p.status !== status || !fits(priceNumber(p.price))) {
+          return false;
+        }
       }
 
-
-      propertyCount.innerHTML = `
-        <strong>${count}</strong>
-        ${count === 1
-          ? "Property"
-          : "Properties"}
-        Available
-      `;
-
-    }
-
-
-    function getFilters() {
-
-      return {
-
-        purpose:
-          normalise(
-            purposeSelect?.value
-          ),
-
-        type:
-          normalise(
-            typeSelect?.value
-          ),
-
-        budget:
-          normalise(
-            budgetSelect?.value
-          )
-
-      };
-
-    }
-
-
-    function matchesBudget(
-      property,
-      budgetKey
-    ) {
-
-      if (!budgetKey) {
-        return true;
-      }
-
-
-      const range =
-        BUDGETS[budgetKey];
-
-
-      if (!range) {
-        return true;
-      }
-
-
-      const price =
-        priceNumber(
-          property.price
-        );
-
-
-      if (!price) {
+      if (
+        purpose &&
+        p.status !== purpose
+      ) {
         return false;
       }
 
-
-      const propertyPurpose =
-        normalise(
-          property.status
-        );
-
-
-      /*
-        If the user chooses a sale budget,
-        rental properties should not appear,
-        and vice versa.
-      */
-
       if (
-        range.purpose !==
-        propertyPurpose
+        type &&
+        p.type !== type
       ) {
-
         return false;
-
       }
 
-
-      return (
-        price >= range.min &&
-        price <= range.max
-      );
-
-    }
-
-
-    function applyFilters() {
-
-      const filters =
-        getFilters();
-
-
-      const filtered =
-        properties.filter(
-          property => {
-
-            const propertyPurpose =
-              normalise(
-                property.status
-              );
-
-
-            const propertyType =
-              normalise(
-                property.type
-              );
-
-
-            const matchesPurpose =
-              !filters.purpose ||
-              filters.purpose === "all" ||
-              propertyPurpose ===
-                filters.purpose;
-
-
-            const matchesType =
-              !filters.type ||
-              filters.type === "all" ||
-              propertyType ===
-                filters.type;
-
-
-            const budgetMatch =
-              matchesBudget(
-                property,
-                filters.budget
-              );
-
-
-            return (
-              matchesPurpose &&
-              matchesType &&
-              budgetMatch
-            );
-
-          }
-        );
-
-
-      renderPropertyGrid(
-        grid,
-        filtered
-      );
-
-
-      updateCount(
-        filtered.length
-      );
-
-
-      if (noResults) {
-
-        noResults.hidden =
-          filtered.length !== 0;
-
-      }
-
-
-      /*
-        Keep URL synchronized
-        with current filters.
-      */
-
-      const params =
-        new URLSearchParams();
-
-
-      if (
-        filters.purpose &&
-        filters.purpose !== "all"
-      ) {
-
-        params.set(
-          "purpose",
-          filters.purpose
-        );
-
-      }
-
-
-      if (
-        filters.type &&
-        filters.type !== "all"
-      ) {
-
-        params.set(
-          "type",
-          filters.type
-        );
-
-      }
-
-
-      if (filters.budget) {
-
-        params.set(
-          "budget",
-          filters.budget
-        );
-
-      }
-
-
-      const query =
-        params.toString();
-
-
-      const newURL =
-        query
-          ? `${window.location.pathname}?${query}`
-          : window.location.pathname;
-
-
-      window.history.replaceState(
-        {},
-        "",
-        newURL
-      );
-
-    }
-
-
-    function clearFilters() {
-
-      if (purposeSelect) {
-        purposeSelect.value = "";
-      }
-
-
-      if (typeSelect) {
-        typeSelect.value = "";
-      }
-
-
-      if (budgetSelect) {
-        budgetSelect.value = "";
-      }
-
-
-      $$(".quick-filter")
-        .forEach(button => {
-          button.classList.remove(
-            "active"
-          );
-        });
-
-
-      applyFilters();
-
-    }
-
-
-    /*
-      Read filters from URL.
-    */
-
-    const params =
-      new URLSearchParams(
-        window.location.search
-      );
-
-
-    const urlPurpose =
-      params.get("purpose");
-
-
-    const urlType =
-      params.get("type");
-
-
-    const urlBudget =
-      params.get("budget");
-
-
-    if (
-      purposeSelect &&
-      urlPurpose &&
-      [...purposeSelect.options]
-        .some(
-          option =>
-            option.value ===
-            urlPurpose
-        )
-    ) {
-
-      purposeSelect.value =
-        urlPurpose;
-
-    }
-
-
-    if (
-      typeSelect &&
-      urlType &&
-      [...typeSelect.options]
-        .some(
-          option =>
-            option.value ===
-            urlType
-        )
-    ) {
-
-      typeSelect.value =
-        urlType;
-
-    }
-
-
-    if (
-      budgetSelect &&
-      urlBudget &&
-      [...budgetSelect.options]
-        .some(
-          option =>
-            option.value ===
-            urlBudget
-        )
-    ) {
-
-      budgetSelect.value =
-        urlBudget;
-
-    }
-
-
-    applyButton?.addEventListener(
-      "click",
-      applyFilters
-    );
-
-
-    clearButton?.addEventListener(
-      "click",
-      clearFilters
-    );
-
-
-    /*
-      Live filtering when dropdown changes.
-    */
-
-    [
-      purposeSelect,
-      typeSelect,
-      budgetSelect
-    ].forEach(select => {
-
-      select?.addEventListener(
-        "change",
-        applyFilters
-      );
+      return true;
 
     });
 
-
-    /*
-      Quick search buttons.
-    */
-
-    $$(".quick-filter")
-      .forEach(button => {
-
-        button.addEventListener(
-          "click",
-          () => {
-
-            const purpose =
-              button.dataset.purpose;
-
-
-            const type =
-              button.dataset.type;
-
-
-            if (
-              purposeSelect &&
-              purpose
-            ) {
-
-              purposeSelect.value =
-                purpose;
-
-            }
-
-
-            if (
-              typeSelect &&
-              type
-            ) {
-
-              typeSelect.value =
-                type;
-
-            }
-
-
-            if (
-              budgetSelect &&
-              purpose
-            ) {
-
-              budgetSelect.value =
-                "";
-
-            }
-
-
-            $$(".quick-filter")
-              .forEach(
-                item => {
-
-                  item.classList.remove(
-                    "active"
-                  );
-
-                }
-              );
-
-
-            button.classList.add(
-              "active"
-            );
-
-
-            applyFilters();
-
-
-            /*
-              Smoothly move to results.
-            */
-
-            grid.scrollIntoView({
-              behavior:
-                reducedMotion
-                  ? "auto"
-                  : "smooth",
-              block: "start"
-            });
-
-          }
-        );
-
-      });
-
-
-    /*
-      Initial render.
-    */
-
-    applyFilters();
-
   }
 
 
-  /* ============================================================
-     13. PROPERTY DETAILS MODAL
-  ============================================================ */
+  if (
+    propertiesGrid &&
+    typeof PROPERTIES !== 'undefined'
+  ) {
 
-  function initPropertyModal() {
+    const params =
+      new URLSearchParams(window.location.search);
 
-    const overlay =
-      $("#modalOverlay");
+    const pPurpose =
+      params.get('purpose');
 
-
-    if (!overlay) {
-      return;
-    }
-
-
-    const modal =
-      $(".modal", overlay);
+    const pType =
+      params.get('type');
 
 
-    const closeButton =
-      $("#modalClose");
+    if (pPurpose) {
 
+      const el =
+        document.getElementById('f-purpose');
 
-    const modalImage =
-      $("#modalImg");
-
-
-    const modalTitle =
-      $("#modalTitle");
-
-
-    const modalLocation =
-      $("#modalLocation");
-
-
-    const modalPrice =
-      $("#modalPrice");
-
-
-    const modalSpecs =
-      $("#modalSpecs");
-
-
-    const modalDescription =
-      $("#modalDesc");
-
-
-    const modalBadges =
-      $("#modalBadges");
-
-
-    let previousFocus =
-      null;
-
-
-    function openModal(id) {
-
-      const property =
-        properties.find(
-          item =>
-            String(item.id) ===
-            String(id)
-        );
-
-
-      if (!property) {
-        return;
+      if (el) {
+        el.value = pPurpose;
       }
-
-
-      previousFocus =
-        document.activeElement;
-
-
-      if (modalImage) {
-
-        modalImage.src =
-          property.image ||
-          SITE.fallbackImage;
-
-
-        modalImage.alt =
-          property.title ||
-          "Property image";
-
-
-        modalImage.onerror =
-          () => {
-
-            modalImage.onerror =
-              null;
-
-            modalImage.src =
-              SITE.fallbackImage;
-
-          };
-
-      }
-
-
-      if (modalTitle) {
-
-        modalTitle.textContent =
-          property.title ||
-          "";
-
-      }
-
-
-      if (modalLocation) {
-
-        modalLocation.innerHTML = `
-          <i class="fa-solid fa-location-dot"></i>
-          ${escapeHTML(
-            property.location ||
-            ""
-          )}
-        `;
-
-      }
-
-
-      if (modalPrice) {
-
-        modalPrice.textContent =
-          property.price ||
-          "";
-
-      }
-
-
-      if (modalDescription) {
-
-        modalDescription.textContent =
-          property.description ||
-          "";
-
-      }
-
-
-      if (modalBadges) {
-
-        const status =
-          normalise(
-            property.status
-          );
-
-
-        modalBadges.innerHTML = `
-
-          <span class="property-badge ${status}">
-            ${
-              status === "rent"
-                ? "For Rent"
-                : "For Sale"
-            }
-          </span>
-
-          ${
-            property.isSample
-              ? `
-                <span class="sample-badge">
-                  Sample Listing
-                </span>
-              `
-              : ""
-          }
-
-        `;
-
-      }
-
-
-      if (modalSpecs) {
-
-        const specs =
-          [];
-
-
-        if (
-          property.bedrooms !== null &&
-          property.bedrooms !== undefined
-        ) {
-
-          specs.push(`
-            <span>
-              <i class="fa-solid fa-bed"></i>
-              ${escapeHTML(
-                property.bedrooms
-              )} Beds
-            </span>
-          `);
-
-        }
-
-
-        if (
-          property.bathrooms !== null &&
-          property.bathrooms !== undefined
-        ) {
-
-          specs.push(`
-            <span>
-              <i class="fa-solid fa-bath"></i>
-              ${escapeHTML(
-                property.bathrooms
-              )} Baths
-            </span>
-          `);
-
-        }
-
-
-        if (property.area) {
-
-          specs.push(`
-            <span>
-              <i class="fa-solid fa-ruler-combined"></i>
-              ${escapeHTML(
-                property.area
-              )}
-            </span>
-          `);
-
-        }
-
-
-        modalSpecs.innerHTML =
-          specs.join("");
-
-      }
-
-
-      overlay.hidden = false;
-
-      document.body.style.overflow =
-        "hidden";
-
-
-      requestAnimationFrame(() => {
-
-        overlay.classList.add(
-          "show"
-        );
-
-        overlay.classList.add(
-          "modal-open"
-        );
-
-
-        closeButton?.focus();
-
-      });
 
     }
 
 
-    function closeModal() {
+    if (pType) {
 
-      overlay.classList.remove(
-        "show"
+      const el =
+        document.getElementById('f-type');
+
+      if (el) {
+        el.value = pType;
+      }
+
+    }
+
+
+    const pBudget = params.get('budget');
+    const budgetEl = document.getElementById('f-budget');
+
+    if (pBudget && budgetEl) {
+      budgetEl.value = pBudget;
+    }
+
+
+    renderGrid(getFiltered());
+
+
+    document
+      .getElementById('applyFilters')
+      ?.addEventListener(
+        'click',
+        () => renderGrid(getFiltered())
       );
 
-      overlay.classList.remove(
-        "modal-open"
-      );
 
-
-      document.body.style.overflow =
-        "";
-
-
-      window.setTimeout(
+    document
+      .getElementById('clearFilters')
+      ?.addEventListener(
+        'click',
         () => {
 
-          overlay.hidden = true;
+          [
+            'f-purpose',
+            'f-type',
+            'f-budget'
+          ].forEach(id => {
 
-          if (
-            previousFocus &&
-            typeof previousFocus.focus ===
-              "function"
-          ) {
+            const el =
+              document.getElementById(id);
 
-            previousFocus.focus();
+            if (el) {
+              el.value = '';
+            }
 
-          }
+          });
 
-        },
-        reducedMotion
-          ? 0
-          : 280
+          renderGrid(PROPERTIES);
+
+        }
       );
 
+  }
+
+
+  // ── Modal ──
+  const modalOverlay =
+    document.getElementById('modalOverlay');
+
+  const modalClose =
+    document.getElementById('modalClose');
+
+
+  function openModal(id) {
+
+    const p =
+      PROPERTIES.find(x => x.id === id);
+
+    if (!p || !modalOverlay) return;
+
+
+    document.getElementById('modalImg').src =
+      p.image;
+
+    document.getElementById('modalImg').alt =
+      p.title;
+
+
+    document.getElementById('modalTitle').textContent =
+      p.title;
+
+
+    document.getElementById('modalLocation').textContent =
+      '📍 ' + p.location;
+
+
+    document.getElementById('modalPrice').textContent =
+      p.price;
+
+
+    document.getElementById('modalDesc').textContent =
+      p.description || '';
+
+
+    const badges =
+      `<span class="badge badge-${p.status}">
+        ${p.status === 'sale' ? 'Sale' : 'Rent'}
+      </span>
+      ${
+        p.isSample
+          ? '<span class="badge badge-sample">Sample</span>'
+          : ''
+      }`;
+
+
+    document.getElementById('modalBadges').innerHTML =
+      badges;
+
+
+    const specs = [];
+
+
+    if (p.area) {
+      specs.push('📐 ' + p.area);
+    }
+
+    if (p.bedrooms) {
+      specs.push(
+        '🛏 ' + p.bedrooms + ' Bedrooms'
+      );
+    }
+
+    if (p.bathrooms) {
+      specs.push(
+        '🚿 ' + p.bathrooms + ' Bathrooms'
+      );
     }
 
 
-    /*
-      Event delegation.
-      This works for dynamically
-      generated property cards.
-    */
-
-    document.addEventListener(
-      "click",
-      event => {
-
-        const viewButton =
-          event.target.closest(
-            ".view-btn"
-          );
+    document.getElementById('modalSpecs').innerHTML =
+      specs
+        .map(s => `<span>${s}</span>`)
+        .join('');
 
 
-        if (viewButton) {
+    modalOverlay.hidden = false;
 
-          event.preventDefault();
+    document.body.style.overflow = 'hidden';
 
-          event.stopPropagation();
-
-
-          openModal(
-            viewButton.dataset.id
-          );
+  }
 
 
-          return;
+  function closeModal() {
 
-        }
+    if (modalOverlay) {
+      modalOverlay.hidden = true;
+    }
 
+    document.body.style.overflow = '';
 
-        const card =
-          event.target.closest(
-            ".property-card"
-          );
-
-
-        if (
-          card &&
-          !event.target.closest(
-            "a"
-          ) &&
-          !event.target.closest(
-            "button"
-          )
-        ) {
-
-          openModal(
-            card.dataset.propertyId
-          );
-
-        }
-
-      }
-    );
+  }
 
 
-    /*
-      Keyboard support.
-    */
-
-    document.addEventListener(
-      "keydown",
-      event => {
-
-        if (
-          event.key !== "Enter" &&
-          event.key !== " "
-        ) {
-
-          return;
-
-        }
-
-
-        const card =
-          event.target.closest(
-            ".property-card"
-          );
-
-
-        if (
-          !card ||
-          event.target.closest(
-            "button"
-          )
-        ) {
-
-          return;
-
-        }
-
-
-        event.preventDefault();
-
-
-        openModal(
-          card.dataset.propertyId
-        );
-
-      }
-    );
-
-
-    closeButton?.addEventListener(
-      "click",
+  if (modalClose) {
+    modalClose.addEventListener(
+      'click',
       closeModal
     );
+  }
 
 
-    overlay.addEventListener(
-      "click",
-      event => {
+  if (modalOverlay) {
 
-        if (
-          event.target ===
-          overlay
-        ) {
+    modalOverlay.addEventListener(
+      'click',
+      (e) => {
 
+        if (e.target === modalOverlay) {
           closeModal();
-
-        }
-
-      }
-    );
-
-
-    document.addEventListener(
-      "keydown",
-      event => {
-
-        if (
-          event.key === "Escape" &&
-          !overlay.hidden
-        ) {
-
-          closeModal();
-
-        }
-
-      }
-    );
-
-
-    /*
-      Focus trap for accessibility.
-    */
-
-    document.addEventListener(
-      "keydown",
-      event => {
-
-        if (
-          event.key !== "Tab" ||
-          overlay.hidden ||
-          !modal
-        ) {
-
-          return;
-
-        }
-
-
-        const focusable =
-          $$(
-            `
-            a[href],
-            button:not([disabled]),
-            input:not([disabled]),
-            select:not([disabled]),
-            textarea:not([disabled]),
-            [tabindex]:not([tabindex="-1"])
-            `,
-            modal
-          ).filter(
-            element =>
-              element.offsetParent !== null
-          );
-
-
-        if (!focusable.length) {
-          return;
-        }
-
-
-        const first =
-          focusable[0];
-
-
-        const last =
-          focusable[
-            focusable.length - 1
-          ];
-
-
-        if (
-          event.shiftKey &&
-          document.activeElement ===
-            first
-        ) {
-
-          event.preventDefault();
-
-          last.focus();
-
-        } else if (
-          !event.shiftKey &&
-          document.activeElement ===
-            last
-        ) {
-
-          event.preventDefault();
-
-          first.focus();
-
         }
 
       }
@@ -2194,726 +502,230 @@
   }
 
 
-  /* ============================================================
-     14. WHATSAPP INQUIRY FORM
-  ============================================================ */
+  document.addEventListener(
+    'keydown',
+    (e) => {
 
-  function initInquiryForm() {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
 
-    const form =
-      $("#inquiryForm") ||
-      $("#contactForm") ||
-      $(".inquiry-form") ||
-      $("form[data-inquiry-form]");
-
-
-    if (!form) {
-      return;
     }
+  );
 
 
-    form.addEventListener(
-      "submit",
-      event => {
+  function attachCardListeners() {
 
-        event.preventDefault();
+    document
+      .querySelectorAll(
+        '.view-btn, .property-card'
+      )
+      .forEach(el => {
 
+        el.addEventListener(
+          'click',
+          (e) => {
 
-        const nameInput =
-          $('[name="name"]',
-            form) ||
-          $("#name");
+            const id =
+              el.dataset.id ||
+              el.closest('[data-id]')?.dataset.id;
 
+            if (id) {
 
-        const phoneInput =
-          $('[name="phone"]',
-            form) ||
-          $('[name="mobile"]',
-            form) ||
-          $("#phone");
+              e.stopPropagation();
 
+              openModal(id);
 
-        const emailInput =
-          $('[name="email"]',
-            form);
+            }
 
-
-        const propertyInput =
-          $('[name="propertyType"]',
-            form) ||
-          $('[name="property"]',
-            form);
+          }
+        );
 
 
-        const purposeInput =
-          $('[name="purpose"]',
-            form);
+        el.addEventListener(
+          'keydown',
+          (e) => {
+
+            if (
+              e.key === 'Enter' ||
+              e.key === ' '
+            ) {
+
+              const id =
+                el.dataset.id;
+
+              if (id) {
+                openModal(id);
+              }
+
+            }
+
+          }
+        );
+
+      });
+
+  }
 
 
-        const budgetInput =
-          $('[name="budget"]',
-            form);
+  // Properties page already did this inside renderGrid()
+  if (!propertiesGrid) attachCardListeners();
 
 
-        const messageInput =
-          $('[name="message"]',
-            form) ||
-          $("textarea",
-            form);
+  // ─────────────────────────────────────────────
+  // INQUIRY FORM → WHATSAPP
+  // ─────────────────────────────────────────────
+
+  const inquiryForm =
+    document.getElementById('inquiryForm');
+
+
+  if (inquiryForm) {
+
+    inquiryForm.addEventListener(
+      'submit',
+      (e) => {
+
+        e.preventDefault();
+
+        let valid = true;
 
 
         const name =
-          nameInput?.value.trim() ||
-          "";
-
+          document.getElementById('inq-name');
 
         const phone =
-          phoneInput?.value.trim() ||
-          "";
+          document.getElementById('inq-phone');
+
+        const errName =
+          document.getElementById('err-name');
+
+        const errPhone =
+          document.getElementById('err-phone');
 
 
-        const email =
-          emailInput?.value.trim() ||
-          "";
+        errName.textContent = '';
+        errPhone.textContent = '';
 
 
-        const property =
-          propertyInput?.value.trim() ||
-          "";
+        // Name validation
+        if (!name.value.trim()) {
+
+          errName.textContent =
+            'Please enter your name.';
+
+          valid = false;
+
+        }
 
 
-        const purpose =
-          purposeInput?.value.trim() ||
-          "";
+        // Phone validation
+        if (
+          !phone.value.trim() ||
+          !/^[6-9]\d{9}$/.test(
+            phone.value.trim()
+          )
+        ) {
+
+          errPhone.textContent =
+            'Please enter a valid 10-digit Indian mobile number.';
+
+          valid = false;
+
+        }
+
+
+        if (!valid) return;
+
+
+        const interest =
+          document.getElementById(
+            'inq-interest'
+          ).value;
 
 
         const budget =
-          budgetInput?.value.trim() ||
-          "";
+          document.getElementById(
+            'inq-budget'
+          ).value;
 
 
         const message =
-          messageInput?.value.trim() ||
-          "";
+          document.getElementById(
+            'inq-message'
+          ).value;
 
 
-        if (!name) {
+        const interestMap = {
 
-          alert(
-            "Please enter your name."
-          );
+          buy: 'Buying a Property',
 
-          nameInput?.focus();
+          sell: 'Selling a Property',
 
-          return;
+          rent: 'Renting a Property',
+
+          tenant: 'Finding a Tenant',
+
+          construction:
+            'Construction on Demand'
+
+        };
+
+
+        let text =
+          `Hello PS Properties & Construction,\n\n` +
+          `I would like to inquire about your services.\n\n`;
+
+
+        text +=
+          `Name: ${name.value.trim()}\n` +
+          `Phone: ${phone.value.trim()}\n`;
+
+
+        if (interest) {
+
+          text +=
+            `Interested in: ${
+              interestMap[interest] ||
+              interest
+            }\n`;
 
         }
 
 
-        const phoneDigits =
-          phone.replace(
-            /\D/g,
-            ""
-          );
+        if (budget) {
 
-
-        if (
-          !/^[6-9]\d{9}$/
-            .test(phoneDigits)
-        ) {
-
-          alert(
-            "Please enter a valid 10-digit Indian mobile number."
-          );
-
-          phoneInput?.focus();
-
-          return;
+          text +=
+            `Budget: ${budget}\n`;
 
         }
 
 
-        const whatsappMessage = [
+        if (message) {
 
-          `Hello ${SITE.brand},`,
+          text +=
+            `\nDetails: ${message}`;
 
-          "",
-
-          "I would like to make a property inquiry.",
-
-          "",
-
-          `Name: ${name}`,
-
-          `Mobile: ${phoneDigits}`,
-
-          email
-            ? `Email: ${email}`
-            : "",
-
-          property
-            ? `Property Type: ${property}`
-            : "",
-
-          purpose
-            ? `Purpose: ${purpose}`
-            : "",
-
-          budget
-            ? `Budget: ${budget}`
-            : "",
-
-          message
-            ? `Requirements: ${message}`
-            : "",
-
-          "",
-
-          "Please contact me with the details."
-
-        ]
-          .filter(Boolean)
-          .join("\n");
+        }
 
 
-        openWhatsApp(
-          whatsappMessage
+        text +=
+          `\n\nPlease get in touch with me. Thank you.`;
+
+
+        // NEW WHATSAPP NUMBER
+        const waUrl =
+          `https://wa.me/919520955695?text=${encodeURIComponent(text)}`;
+
+
+        window.open(
+          waUrl,
+          '_blank'
         );
 
       }
     );
-  }
-
-
-  /* ============================================================
-     15. 3D LOGO INTERACTION
-  ============================================================ */
-
-  function initLogo3D() {
-
-    if (
-      !finePointer ||
-      reducedMotion
-    ) {
-      return;
-    }
-
-
-    $$(".logo-img")
-      .forEach(logo => {
-
-        logo.addEventListener(
-          "pointermove",
-          event => {
-
-            const bounds =
-              logo.getBoundingClientRect();
-
-
-            const x =
-              event.clientX -
-              bounds.left;
-
-
-            const y =
-              event.clientY -
-              bounds.top;
-
-
-            const rotateY =
-              ((x /
-                bounds.width) -
-                0.5) *
-              18;
-
-
-            const rotateX =
-              -(
-                (y /
-                  bounds.height) -
-                0.5
-              ) *
-              18;
-
-
-            logo.style.transform = `
-              perspective(650px)
-              rotateX(${rotateX}deg)
-              rotateY(${rotateY}deg)
-              translateZ(12px)
-              scale(1.08)
-            `;
-
-          }
-        );
-
-
-        logo.addEventListener(
-          "pointerleave",
-          () => {
-
-            logo.style.transform =
-              "";
-
-          }
-        );
-
-      });
 
   }
 
-
-  /* ============================================================
-     16. MAGNETIC BUTTON EFFECT
-  ============================================================ */
-
-  function initMagneticButtons() {
-
-    if (
-      !finePointer ||
-      reducedMotion
-    ) {
-      return;
-    }
-
-
-    /*
-      Keep the effect subtle.
-      Strong magnetic movement can
-      feel uncomfortable.
-    */
-
-    $$(".btn, .nav-cta, .nav-call")
-      .forEach(button => {
-
-        button.addEventListener(
-          "pointermove",
-          event => {
-
-            const bounds =
-              button.getBoundingClientRect();
-
-
-            const x =
-              event.clientX -
-              bounds.left -
-              bounds.width /
-                2;
-
-
-            const y =
-              event.clientY -
-              bounds.top -
-              bounds.height /
-                2;
-
-
-            button.style.transform = `
-              translate3d(
-                ${x * 0.08}px,
-                ${y * 0.08}px,
-                0
-              )
-            `;
-
-          }
-        );
-
-
-        button.addEventListener(
-          "pointerleave",
-          () => {
-
-            button.style.transform =
-              "";
-
-          }
-        );
-
-      });
-
-  }
-
-
-  /* ============================================================
-     17. HERO 3D PARALLAX
-  ============================================================ */
-
-  function initHeroParallax() {
-
-    if (
-      !finePointer ||
-      reducedMotion
-    ) {
-      return;
-    }
-
-
-    const heroes =
-      $$(".properties-hero, .hero");
-
-
-    heroes.forEach(hero => {
-
-      const content =
-        $(".page-hero-content",
-          hero) ||
-        $(".hero-content",
-          hero);
-
-
-      if (!content) {
-        return;
-      }
-
-
-      hero.addEventListener(
-        "pointermove",
-        event => {
-
-          const bounds =
-            hero.getBoundingClientRect();
-
-
-          const x =
-            (
-              event.clientX -
-              bounds.left
-            ) /
-              bounds.width -
-            0.5;
-
-
-          const y =
-            (
-              event.clientY -
-              bounds.top
-            ) /
-              bounds.height -
-            0.5;
-
-
-          content.style.transform = `
-            perspective(1200px)
-            rotateX(${y * -2}deg)
-            rotateY(${x * 3}deg)
-            translate3d(
-              ${x * 5}px,
-              ${y * 5}px,
-              0
-            )
-          `;
-
-        }
-      );
-
-
-      hero.addEventListener(
-        "pointerleave",
-        () => {
-
-          content.style.transform =
-            "";
-
-        }
-      );
-
-    });
-
-  }
-
-
-  /* ============================================================
-     18. WHATSAPP 3D BUTTON
-  ============================================================ */
-
-  function initWhatsAppButton() {
-
-    const buttons =
-      $$(".whatsapp-fab");
-
-
-    buttons.forEach(button => {
-
-      button.href =
-        getWhatsAppURL();
-
-
-      button.target =
-        "_blank";
-
-
-      button.rel =
-        "noopener noreferrer";
-
-
-      if (
-        !finePointer ||
-        reducedMotion
-      ) {
-        return;
-      }
-
-
-      button.addEventListener(
-        "pointermove",
-        event => {
-
-          const bounds =
-            button.getBoundingClientRect();
-
-
-          const x =
-            event.clientX -
-            bounds.left -
-            bounds.width /
-              2;
-
-
-          const y =
-            event.clientY -
-            bounds.top -
-            bounds.height /
-              2;
-
-
-          button.style.transform = `
-            perspective(600px)
-            translate3d(
-              ${x * 0.12}px,
-              ${y * 0.12}px,
-              0
-            )
-            rotateX(${y * -0.12}deg)
-            rotateY(${x * 0.12}deg)
-            scale(1.08)
-          `;
-
-        }
-      );
-
-
-      button.addEventListener(
-        "pointerleave",
-        () => {
-
-          button.style.transform =
-            "";
-
-        }
-      );
-
-    });
-
-  }
-
-
-  /* ============================================================
-     19. SMOOTH SCROLLING
-  ============================================================ */
-
-  function initSmoothScrolling() {
-
-    $$('a[href^="#"]')
-      .forEach(link => {
-
-        link.addEventListener(
-          "click",
-          event => {
-
-            const targetId =
-              link.getAttribute(
-                "href"
-              );
-
-
-            if (
-              !targetId ||
-              targetId === "#"
-            ) {
-              return;
-            }
-
-
-            const target =
-              $(targetId);
-
-
-            if (!target) {
-              return;
-            }
-
-
-            event.preventDefault();
-
-
-            target.scrollIntoView({
-              behavior:
-                reducedMotion
-                  ? "auto"
-                  : "smooth",
-              block: "start"
-            });
-
-
-            /*
-              Update URL without
-              causing a page jump.
-            */
-
-            try {
-
-              history.replaceState(
-                null,
-                "",
-                targetId
-              );
-
-            } catch (error) {
-              // Ignore history errors.
-            }
-
-          }
-        );
-
-      });
-
-  }
-
-
-  /* ============================================================
-     20. COPYRIGHT YEAR
-  ============================================================ */
-
-  function initCopyrightYear() {
-
-    const year =
-      new Date().getFullYear();
-
-
-    $$("#year")
-      .forEach(element => {
-
-        element.textContent =
-          year;
-
-      });
-
-  }
-
-
-  /* ============================================================
-     21. IMAGE ERROR FALLBACK
-  ============================================================ */
-
-  function initImageFallback() {
-
-    document.addEventListener(
-      "error",
-      event => {
-
-        const target =
-          event.target;
-
-
-        if (
-          target.tagName !==
-          "IMG"
-        ) {
-          return;
-        }
-
-
-        if (
-          target.dataset
-            .fallbackApplied
-        ) {
-          return;
-        }
-
-
-        target.dataset
-          .fallbackApplied =
-          "true";
-
-
-        target.src =
-          SITE.fallbackImage;
-
-      },
-      true
-    );
-
-  }
-
-
-  /* ============================================================
-     22. INITIALISE WEBSITE
-  ============================================================ */
-
-  function initWebsite() {
-
-    initPageLoader();
-
-    initHeader();
-
-    initMobileNavigation();
-
-    initScrollReveal();
-
-    initPropertyCardMotion();
-
-    initHomepageSearch();
-
-    renderFeaturedProperties();
-
-    initPropertyFilters();
-
-    initPropertyModal();
-
-    initInquiryForm();
-
-    initLogo3D();
-
-    initMagneticButtons();
-
-    initHeroParallax();
-
-    initWhatsAppButton();
-
-    initSmoothScrolling();
-
-    initCopyrightYear();
-
-    initImageFallback();
-
-
-    console.log(
-      `${SITE.brand} website loaded successfully.`
-    );
-
-  }
-
-
-  /* ============================================================
-     23. START
-  ============================================================ */
-
-  if (
-    document.readyState ===
-    "loading"
-  ) {
-
-    document.addEventListener(
-      "DOMContentLoaded",
-      initWebsite,
-      { once: true }
-    );
-
-  } else {
-
-    initWebsite();
-
-  }
-
-})();
+});
