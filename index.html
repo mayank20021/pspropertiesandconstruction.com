@@ -100,44 +100,6 @@
 
 
     /* =====================================================
-       CURSOR GLOW
-    ====================================================== */
-
-    .cursor-glow {
-      position: fixed;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-
-      background:
-        radial-gradient(
-          circle,
-          rgba(212,175,55,0.12) 0%,
-          rgba(212,175,55,0.05) 35%,
-          transparent 70%
-        );
-
-      pointer-events: none;
-
-      transform:
-        translate(-50%, -50%);
-
-      z-index: 99990;
-
-      opacity: 0;
-
-      transition:
-        opacity 0.3s ease;
-
-      mix-blend-mode: screen;
-    }
-
-    body.cursor-active .cursor-glow {
-      opacity: 1;
-    }
-
-
-    /* =====================================================
        SCROLL REVEAL
     ====================================================== */
 
@@ -945,9 +907,6 @@
 
     @media (max-width: 600px) {
 
-      .cursor-glow {
-        display: none;
-      }
 
       .logo-viewer-card {
         width: 90vw;
@@ -989,9 +948,6 @@
         transition-duration: 0.01ms !important;
       }
 
-      .cursor-glow {
-        display: none;
-      }
 
     }
 
@@ -1009,16 +965,6 @@
 <div
   class="scroll-progress"
   id="scrollProgress"
-></div>
-
-
-<!-- =====================================================
-     CURSOR GLOW
-====================================================== -->
-
-<div
-  class="cursor-glow"
-  id="cursorGlow"
 ></div>
 
 
@@ -2426,34 +2372,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* =====================================================
-     CURSOR GLOW
+     DESKTOP POINTER CHECK
   ===================================================== */
-
-  const cursorGlow =
-    document.getElementById("cursorGlow");
 
   const desktopPointer =
     window.matchMedia("(pointer:fine)");
-
-  if (desktopPointer.matches) {
-
-    document.body.classList.add("cursor-active");
-
-    window.addEventListener(
-      "pointermove",
-      function (event) {
-
-        cursorGlow.style.left =
-          event.clientX + "px";
-
-        cursorGlow.style.top =
-          event.clientY + "px";
-
-      },
-      { passive: true }
-    );
-
-  }
 
 
   /* =====================================================
