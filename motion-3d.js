@@ -1,6 +1,6 @@
 /* =========================================================
    PS PROPERTIES & CONSTRUCTION
-   3D MOTION + LOGO INTERACTION + NAVIGATION WAVE
+   3D MOTION + LOGO INTERACTION + NAV BUTTON WAVE
    No external library required
 ========================================================= */
 
@@ -36,22 +36,171 @@
 
 
       /* ===================================================
+         HEADER NAV BUTTON WAVE
+      =================================================== */
+
+      .desktop-nav .nav-link,
+      .mobile-nav .nav-link {
+
+        position: relative;
+
+        transform-origin: center center;
+
+        will-change: transform;
+
+        -webkit-tap-highlight-color: transparent;
+
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease,
+          background-color 0.18s ease;
+
+      }
+
+
+      /* -----------------------------------------------
+         DESKTOP HOVER WAVE
+      ----------------------------------------------- */
+
+      @media (hover: hover) and (pointer: fine) {
+
+        .desktop-nav .nav-link:hover {
+
+          animation:
+            navButtonWave 0.55s ease-in-out;
+
+          transform:
+            translateY(-3px)
+            scale(1.03);
+
+          z-index: 5;
+
+        }
+
+      }
+
+
+      /* -----------------------------------------------
+         TOUCH / ACTIVE WAVE
+      ----------------------------------------------- */
+
+      .desktop-nav .nav-link.nav-wave-active,
+      .mobile-nav .nav-link.nav-wave-active {
+
+        animation:
+          navButtonWave 0.55s ease-in-out;
+
+        transform:
+          translateY(-3px)
+          scale(1.03);
+
+        z-index: 5;
+
+      }
+
+
+      /* -----------------------------------------------
+         GOLD SEND INQUIRY / CALL BUTTON
+      ----------------------------------------------- */
+
+      .desktop-nav .nav-call:hover,
+      .desktop-nav .nav-cta:hover,
+      .desktop-nav .nav-call.nav-wave-active,
+      .desktop-nav .nav-cta.nav-wave-active {
+
+        box-shadow:
+          0 10px 24px rgba(212, 175, 55, 0.28);
+
+      }
+
+
+      /* -----------------------------------------------
+         WAVE KEYFRAME
+      ----------------------------------------------- */
+
+      @keyframes navButtonWave {
+
+        0% {
+          transform:
+            translateY(0)
+            rotateZ(0deg)
+            scale(1);
+        }
+
+        15% {
+          transform:
+            translateY(-2px)
+            rotateZ(-3deg)
+            scale(1.02);
+        }
+
+        30% {
+          transform:
+            translateY(-3px)
+            rotateZ(3deg)
+            scale(1.04);
+        }
+
+        45% {
+          transform:
+            translateY(-2px)
+            rotateZ(-2.5deg)
+            scale(1.03);
+        }
+
+        60% {
+          transform:
+            translateY(-2px)
+            rotateZ(2deg)
+            scale(1.02);
+        }
+
+        75% {
+          transform:
+            translateY(-1px)
+            rotateZ(-1deg)
+            scale(1.01);
+        }
+
+        100% {
+          transform:
+            translateY(0)
+            rotateZ(0deg)
+            scale(1);
+        }
+
+      }
+
+
+      /* ===================================================
          LOGO 3D CONTAINER
       =================================================== */
 
       .logo {
+
         perspective: 1000px;
+
         transform-style: preserve-3d;
+
         display: flex;
+
         align-items: center;
+
         cursor: pointer;
+
         position: relative;
+
         -webkit-tap-highlight-color: transparent;
+
       }
 
+
       .logo-img {
+
         transform-style: preserve-3d;
+
         will-change: transform;
+
         transform-origin: center center;
 
         transition:
@@ -60,14 +209,14 @@
           box-shadow 0.35s ease;
 
         backface-visibility: hidden;
+
       }
 
 
-      /* ===================================================
-         DESKTOP LOGO HOVER
-      =================================================== */
+      /* Desktop logo hover */
 
       .logo:hover .logo-img {
+
         transform:
           perspective(900px)
           rotateX(8deg)
@@ -76,24 +225,27 @@
           scale(1.08);
 
         filter:
-          drop-shadow(0 12px 14px rgba(0, 0, 0, 0.30));
+          drop-shadow(
+            0 12px 14px rgba(0, 0, 0, 0.30)
+          );
 
         box-shadow:
           0 12px 28px rgba(0, 0, 0, 0.28);
+
       }
 
 
-      /* ===================================================
-         LOGO PRESS
-      =================================================== */
+      /* Logo press */
 
       .logo:active .logo-img {
+
         transform:
           perspective(900px)
           rotateX(-5deg)
           rotateY(8deg)
           translateZ(8px)
           scale(0.94);
+
       }
 
 
@@ -102,6 +254,7 @@
       =================================================== */
 
       .logo.logo-3d-active .logo-img {
+
         transform:
           perspective(800px)
           rotateX(0deg)
@@ -110,7 +263,10 @@
           scale(1.12);
 
         filter:
-          drop-shadow(0 18px 30px rgba(0, 0, 0, 0.38));
+          drop-shadow(
+            0 18px 30px rgba(0, 0, 0, 0.38)
+          );
+
       }
 
 
@@ -119,14 +275,17 @@
       =================================================== */
 
       .logo::after {
+
         content: "";
 
         position: absolute;
 
         width: 35px;
+
         height: 140%;
 
         top: -20%;
+
         left: -80px;
 
         pointer-events: none;
@@ -147,12 +306,16 @@
         transition:
           left 0.6s ease,
           opacity 0.2s ease;
+
       }
 
 
       .logo:hover::after {
+
         left: 120%;
+
         opacity: 1;
+
       }
 
 
@@ -161,37 +324,48 @@
       =================================================== */
 
       .logo-lightbox {
+
         position: fixed;
+
         inset: 0;
 
         display: flex;
+
         align-items: center;
+
         justify-content: center;
 
         background:
           rgba(5, 12, 30, 0.82);
 
         backdrop-filter: blur(8px);
+
         -webkit-backdrop-filter: blur(8px);
 
         z-index: 99999;
 
         opacity: 0;
+
         visibility: hidden;
 
         transition:
           opacity 0.3s ease,
           visibility 0.3s ease;
+
       }
 
 
       .logo-lightbox.open {
+
         opacity: 1;
+
         visibility: visible;
+
       }
 
 
       .logo-lightbox-content {
+
         position: relative;
 
         width: min(420px, 82vw);
@@ -199,7 +373,9 @@
         padding: 25px;
 
         display: flex;
+
         align-items: center;
+
         justify-content: center;
 
         transform:
@@ -213,10 +389,12 @@
         transition:
           transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
           opacity 0.4s ease;
+
       }
 
 
       .logo-lightbox.open .logo-lightbox-content {
+
         transform:
           perspective(1000px)
           rotateX(0deg)
@@ -224,13 +402,16 @@
           scale(1);
 
         opacity: 1;
+
       }
 
 
       .logo-lightbox-content img {
+
         display: block;
 
         width: 100%;
+
         height: auto;
 
         max-height: 70vh;
@@ -246,19 +427,24 @@
           translateZ(30px);
 
         background: #000;
+
       }
 
 
       .logo-lightbox-close {
+
         position: absolute;
 
         top: 0;
+
         right: 0;
 
         width: 42px;
+
         height: 42px;
 
-        border: 1px solid rgba(255,255,255,0.35);
+        border:
+          1px solid rgba(255,255,255,0.35);
 
         border-radius: 50%;
 
@@ -268,6 +454,7 @@
         color: white;
 
         font-size: 28px;
+
         line-height: 1;
 
         cursor: pointer;
@@ -275,163 +462,26 @@
         z-index: 2;
 
         display: flex;
+
         align-items: center;
+
         justify-content: center;
 
         transition:
           transform 0.2s ease,
           background 0.2s ease;
+
       }
 
 
       .logo-lightbox-close:hover {
-        transform: rotate(90deg) scale(1.08);
-        background: rgba(212,175,55,0.9);
-      }
-
-
-      /* ===================================================
-         ===================================================
-         NAVIGATION BUTTON WAVE
-         ===================================================
-      =================================================== */
-
-      .desktop-nav .nav-link,
-      .desktop-nav .nav-social a,
-      .mobile-nav .nav-link,
-      .mobile-nav .nav-social a {
-
-        transform-origin: center center;
-
-        will-change: transform;
-
-        -webkit-tap-highlight-color: transparent;
-      }
-
-
-      /*
-         Main wave animation
-      */
-
-      .nav-wave {
-
-        animation:
-          psNavWave
-          0.58s
-          cubic-bezier(.36,.07,.19,.97);
-
-      }
-
-
-      @keyframes psNavWave {
-
-        0% {
-          transform:
-            translate3d(0, 0, 0)
-            rotate(0deg);
-        }
-
-        12% {
-          transform:
-            translate3d(-4px, 0, 0)
-            rotate(-2.5deg);
-        }
-
-        24% {
-          transform:
-            translate3d(4px, 0, 0)
-            rotate(2.5deg);
-        }
-
-        36% {
-          transform:
-            translate3d(-3px, 0, 0)
-            rotate(-2deg);
-        }
-
-        48% {
-          transform:
-            translate3d(3px, 0, 0)
-            rotate(2deg);
-        }
-
-        60% {
-          transform:
-            translate3d(-2px, 0, 0)
-            rotate(-1.2deg);
-        }
-
-        72% {
-          transform:
-            translate3d(2px, 0, 0)
-            rotate(1.2deg);
-        }
-
-        84% {
-          transform:
-            translate3d(-1px, 0, 0)
-            rotate(-0.5deg);
-        }
-
-        100% {
-          transform:
-            translate3d(0, 0, 0)
-            rotate(0deg);
-        }
-
-      }
-
-
-      /* ===================================================
-         NAV BUTTON 3D HOVER
-      =================================================== */
-
-      .desktop-nav .nav-link:hover,
-      .desktop-nav .nav-social a:hover {
 
         transform:
-          translateY(-2px)
-          scale(1.03);
+          rotate(90deg)
+          scale(1.08);
 
-      }
-
-
-      /*
-         Call Now / Send Inquiry get a slightly stronger
-         visual response
-      */
-
-      .desktop-nav .nav-call.nav-wave,
-      .desktop-nav .nav-cta.nav-wave {
-
-        box-shadow:
-          0 10px 24px rgba(0, 0, 0, 0.24);
-
-      }
-
-
-      /*
-         Social icons
-      */
-
-      .desktop-nav .nav-social a.nav-wave,
-      .mobile-nav .nav-social a.nav-wave {
-
-        box-shadow:
-          0 8px 20px rgba(212, 175, 55, 0.30);
-
-      }
-
-
-      /*
-         Mobile navigation
-      */
-
-      .mobile-nav .nav-link:hover,
-      .mobile-nav .nav-social a:hover {
-
-        transform:
-          scale(1.02);
+        background:
+          rgba(212,175,55,0.9);
 
       }
 
@@ -441,6 +491,7 @@
       =================================================== */
 
       .m3d-card {
+
         position: relative;
 
         transform-style: preserve-3d;
@@ -453,29 +504,38 @@
           opacity 0.8s ease,
           translate 0.8s ease,
           rotate 0.8s ease !important;
+
       }
 
 
       .m3d-card.m3d-active {
+
         box-shadow:
           0 30px 55px rgba(24, 45, 99, 0.30);
 
-        border-color: #d4af37;
+        border-color:
+          #d4af37;
 
         z-index: 2;
+
       }
 
 
       .m3d-hidden {
+
         opacity: 0;
 
-        translate: 0 90px;
+        translate:
+          0 90px;
 
-        rotate: 1 0 0 40deg;
+        rotate:
+          1 0 0 40deg;
+
       }
 
 
       .m3d-glare {
+
         position: absolute;
 
         inset: 0;
@@ -486,12 +546,16 @@
 
         opacity: 0;
 
-        transition: opacity 0.25s ease;
+        transition:
+          opacity 0.25s ease;
+
       }
 
 
       .m3d-active > .m3d-glare {
+
         opacity: 1;
+
       }
 
 
@@ -500,6 +564,7 @@
       =================================================== */
 
       .m3d-cta {
+
         display: inline-block;
 
         margin-top: 14px;
@@ -508,12 +573,17 @@
 
         color: #182d63;
 
-        transition: translate 0.25s ease;
+        transition:
+          translate 0.25s ease;
+
       }
 
 
       .m3d-active .m3d-cta {
-        translate: 8px 0;
+
+        translate:
+          8px 0;
+
       }
 
 
@@ -523,8 +593,10 @@
 
       .service-icon,
       .why-icon {
+
         animation:
           m3d-spin 5s ease-in-out infinite;
+
       }
 
 
@@ -532,15 +604,19 @@
 
         0%,
         60% {
+
           transform:
             perspective(300px)
             rotateY(0deg);
+
         }
 
         100% {
+
           transform:
             perspective(300px)
             rotateY(360deg);
+
         }
 
       }
@@ -551,26 +627,31 @@
       =================================================== */
 
       .hero-content {
+
         transition:
           transform 0.2s ease-out;
+
       }
 
 
       /* ===================================================
-         BUTTONS
+         NORMAL BUTTONS
       =================================================== */
 
       .btn {
+
         transition:
           translate 0.2s ease,
           box-shadow 0.2s ease;
+
       }
 
 
       .btn:hover,
       .btn:active {
 
-        translate: 0 -5px;
+        translate:
+          0 -5px;
 
         box-shadow:
           0 12px 22px rgba(0,0,0,0.28);
@@ -579,8 +660,10 @@
 
 
       .hero .btn-gold {
+
         animation:
           m3d-float 2.4s ease-in-out infinite;
+
       }
 
 
@@ -588,11 +671,17 @@
 
         0%,
         100% {
-          transform: translateY(0);
+
+          transform:
+            translateY(0);
+
         }
 
         50% {
-          transform: translateY(-8px);
+
+          transform:
+            translateY(-8px);
+
         }
 
       }
@@ -603,21 +692,29 @@
       =================================================== */
 
       .whatsapp-fab {
+
         animation:
           m3d-pulse 1.8s infinite;
+
       }
 
 
       @keyframes m3d-pulse {
 
         0% {
+
           box-shadow:
-            0 0 0 0 rgba(37,211,102,0.7);
+            0 0 0 0
+            rgba(37,211,102,0.7);
+
         }
 
         100% {
+
           box-shadow:
-            0 0 0 20px rgba(37,211,102,0);
+            0 0 0 20px
+            rgba(37,211,102,0);
+
         }
 
       }
@@ -643,18 +740,26 @@
 
         .logo-lightbox-content {
 
-          width: min(340px, 82vw);
+          width:
+            min(340px, 82vw);
 
         }
 
 
-        /*
-           Make mobile nav wave slightly stronger
-        */
+        /* Mobile navigation wave */
 
-        .mobile-nav .nav-wave {
+        .mobile-nav .nav-link {
 
-          animation-duration: 0.5s;
+          transform-origin:
+            center center;
+
+        }
+
+
+        .mobile-nav .nav-link.nav-wave-active {
+
+          animation:
+            navButtonWave 0.55s ease-in-out;
 
         }
 
@@ -670,9 +775,11 @@
         .logo-img,
         .logo-lightbox-content,
         .m3d-card,
-        .nav-wave {
+        .desktop-nav .nav-link,
+        .mobile-nav .nav-link {
 
           transition: none !important;
+
           animation: none !important;
 
         }
@@ -692,24 +799,21 @@
 
 
     /* =====================================================
-       NAVIGATION WAVE INTERACTION
+       NAVIGATION BUTTON WAVE
     ===================================================== */
 
-    const navItems = document.querySelectorAll(
-      ".desktop-nav .nav-link, " +
-      ".desktop-nav .nav-social a, " +
-      ".mobile-nav .nav-link, " +
-      ".mobile-nav .nav-social a"
+    const navButtons = document.querySelectorAll(
+      ".desktop-nav .nav-link, .mobile-nav .nav-link"
     );
 
 
-    navItems.forEach(function (item) {
+    navButtons.forEach(function (button) {
 
-      /*
-         Desktop mouse hover
-      */
+      /* -----------------------------------------------
+         MOUSE ENTER
+      ----------------------------------------------- */
 
-      item.addEventListener(
+      button.addEventListener(
         "mouseenter",
         function () {
 
@@ -717,34 +821,87 @@
             return;
           }
 
-          item.classList.remove("nav-wave");
+          button.classList.remove(
+            "nav-wave-active"
+          );
 
           /*
-             Force animation restart
+            Force browser to restart animation
+            every time the mouse enters.
           */
 
-          void item.offsetWidth;
+          void button.offsetWidth;
 
-          item.classList.add("nav-wave");
+          button.classList.add(
+            "nav-wave-active"
+          );
 
         }
       );
 
 
-      /*
-         Remove after animation
-      */
+      /* -----------------------------------------------
+         MOUSE LEAVE
+      ----------------------------------------------- */
 
-      item.addEventListener(
-        "animationend",
+      button.addEventListener(
+        "mouseleave",
+        function () {
+
+          button.classList.remove(
+            "nav-wave-active"
+          );
+
+        }
+      );
+
+
+      /* -----------------------------------------------
+         TOUCH / POINTER DOWN
+      ----------------------------------------------- */
+
+      button.addEventListener(
+        "pointerdown",
         function (event) {
 
+          if (reducedMotion) {
+            return;
+          }
+
+          /*
+            Only trigger the special touch
+            effect for touch/pen.
+          */
+
           if (
-            event.animationName === "psNavWave"
+            event.pointerType === "touch" ||
+            event.pointerType === "pen"
           ) {
 
-            item.classList.remove(
-              "nav-wave"
+            button.classList.remove(
+              "nav-wave-active"
+            );
+
+            void button.offsetWidth;
+
+            button.classList.add(
+              "nav-wave-active"
+            );
+
+
+            /*
+              Remove after animation finishes.
+            */
+
+            setTimeout(
+              function () {
+
+                button.classList.remove(
+                  "nav-wave-active"
+                );
+
+              },
+              600
             );
 
           }
@@ -753,27 +910,40 @@
       );
 
 
-      /*
-         Touch / mobile tap
-      */
+      /* -----------------------------------------------
+         KEYBOARD ACCESSIBILITY
+      ----------------------------------------------- */
 
-      item.addEventListener(
-        "touchstart",
+      button.addEventListener(
+        "focus",
         function () {
 
           if (reducedMotion) {
             return;
           }
 
-          item.classList.remove("nav-wave");
+          button.classList.remove(
+            "nav-wave-active"
+          );
 
-          void item.offsetWidth;
+          void button.offsetWidth;
 
-          item.classList.add("nav-wave");
+          button.classList.add(
+            "nav-wave-active"
+          );
 
-        },
-        {
-          passive: true
+        }
+      );
+
+
+      button.addEventListener(
+        "blur",
+        function () {
+
+          button.classList.remove(
+            "nav-wave-active"
+          );
+
         }
       );
 
@@ -789,11 +959,20 @@
         ".site-header .logo"
       );
 
-
     const footerLogo =
       document.querySelector(
         ".footer-brand"
       );
+
+    const logoContainers = [];
+
+    if (headerLogo) {
+      logoContainers.push(headerLogo);
+    }
+
+    if (footerLogo) {
+      logoContainers.push(footerLogo);
+    }
 
 
     /* =====================================================
@@ -813,7 +992,6 @@
 
       lightbox.className =
         "logo-lightbox";
-
 
       lightbox.innerHTML = `
 
@@ -836,7 +1014,6 @@
 
       `;
 
-
       document.body.appendChild(
         lightbox
       );
@@ -857,7 +1034,7 @@
 
 
     /* =====================================================
-       OPEN LIGHTBOX
+       OPEN LOGO LIGHTBOX
     ===================================================== */
 
     function openLogo() {
@@ -903,7 +1080,7 @@
 
 
     /* =====================================================
-       CLOSE LIGHTBOX
+       CLOSE LOGO LIGHTBOX
     ===================================================== */
 
     function closeLogo() {
@@ -932,9 +1109,9 @@
 
       if (logoImage) {
 
-        /*
-           Mouse 3D tracking
-        */
+        /* -----------------------------------------------
+           MOUSE 3D TRACKING
+        ----------------------------------------------- */
 
         headerLogo.addEventListener(
           "pointermove",
@@ -952,16 +1129,14 @@
 
 
             const x =
-              (event.clientX -
-                rect.left) /
-                rect.width -
+              (event.clientX - rect.left) /
+              rect.width -
               0.5;
 
 
             const y =
-              (event.clientY -
-                rect.top) /
-                rect.height -
+              (event.clientY - rect.top) /
+              rect.height -
               0.5;
 
 
@@ -980,9 +1155,9 @@
         );
 
 
-        /*
-           Reset
-        */
+        /* -----------------------------------------------
+           RESET
+        ----------------------------------------------- */
 
         headerLogo.addEventListener(
           "pointerleave",
@@ -995,9 +1170,9 @@
         );
 
 
-        /*
-           Click / tap
-        */
+        /* -----------------------------------------------
+           CLICK / TAP
+        ----------------------------------------------- */
 
         headerLogo.addEventListener(
           "click",
@@ -1049,16 +1224,14 @@
 
 
             const x =
-              (event.clientX -
-                rect.left) /
-                rect.width -
+              (event.clientX - rect.left) /
+              rect.width -
               0.5;
 
 
             const y =
-              (event.clientY -
-                rect.top) /
-                rect.height -
+              (event.clientY - rect.top) /
+              rect.height -
               0.5;
 
 
@@ -1108,20 +1281,16 @@
        CLOSE EVENTS
     ===================================================== */
 
-    if (closeButton) {
+    closeButton.addEventListener(
+      "click",
+      function (event) {
 
-      closeButton.addEventListener(
-        "click",
-        function (event) {
+        event.stopPropagation();
 
-          event.stopPropagation();
+        closeLogo();
 
-          closeLogo();
-
-        }
-      );
-
-    }
+      }
+    );
 
 
     lightbox.addEventListener(
@@ -1191,9 +1360,7 @@
                 if (
                   !entry.isIntersecting
                 ) {
-
                   return;
-
                 }
 
 
@@ -1229,216 +1396,218 @@
     }
 
 
-    cards.forEach(function (card) {
+    cards.forEach(
+      function (card) {
 
-      if (card.parentElement) {
+        if (
+          card.parentElement
+        ) {
 
-        card.parentElement.style.perspective =
-          "1000px";
+          card.parentElement.style.perspective =
+            "1000px";
 
-      }
-
-
-      card.classList.add(
-        "m3d-card"
-      );
-
-
-      if (observer) {
-
-        card.classList.add(
-          "m3d-hidden"
-        );
-
-        observer.observe(
-          card
-        );
-
-      }
-
-
-      /* ===================================================
-         GLARE
-      =================================================== */
-
-      const glare =
-        document.createElement(
-          "span"
-        );
-
-
-      glare.className =
-        "m3d-glare";
-
-
-      card.appendChild(
-        glare
-      );
-
-
-      /* ===================================================
-         3D TILT
-      =================================================== */
-
-      function tilt(event) {
-
-        const box =
-          card.getBoundingClientRect();
-
-
-        const x =
-          (event.clientX -
-            box.left) /
-            box.width -
-          0.5;
-
-
-        const y =
-          (event.clientY -
-            box.top) /
-            box.height -
-          0.5;
+        }
 
 
         card.classList.add(
-          "m3d-active"
+          "m3d-card"
         );
 
 
-        card.style.transform =
-          "perspective(700px)" +
-          " translateY(-10px)" +
-          " rotateX(" +
-          (-y * 24) +
-          "deg)" +
-          " rotateY(" +
-          (x * 24) +
-          "deg)" +
-          " scale(1.06)";
+        if (observer) {
+
+          card.classList.add(
+            "m3d-hidden"
+          );
+
+          observer.observe(
+            card
+          );
+
+        }
 
 
-        glare.style.background =
-          "radial-gradient(" +
-          "circle at " +
-          ((x + 0.5) * 100) +
-          "% " +
-          ((y + 0.5) * 100) +
-          "%," +
-          "rgba(212,175,55,.35)," +
-          "transparent 60%)";
+        /* -----------------------------------------------
+           GLARE
+        ----------------------------------------------- */
 
-      }
-
-
-      function reset() {
-
-        card.classList.remove(
-          "m3d-active"
-        );
-
-        card.style.transform =
-          "";
-
-      }
-
-
-      card.addEventListener(
-        "pointerdown",
-        tilt
-      );
-
-
-      card.addEventListener(
-        "pointermove",
-        tilt
-      );
-
-
-      card.addEventListener(
-        "pointerleave",
-        reset
-      );
-
-
-      card.addEventListener(
-        "pointercancel",
-        reset
-      );
-
-
-      /* ===================================================
-         SERVICE CARD CTA
-      =================================================== */
-
-      if (
-        card.classList.contains(
-          "service-card"
-        )
-      ) {
-
-        const cta =
+        const glare =
           document.createElement(
             "span"
           );
 
 
-        cta.className =
-          "m3d-cta";
-
-
-        cta.textContent =
-          "Enquire now →";
+        glare.className =
+          "m3d-glare";
 
 
         card.appendChild(
-          cta
+          glare
         );
 
 
-        card.style.cursor =
-          "pointer";
+        /* -----------------------------------------------
+           3D TILT
+        ----------------------------------------------- */
+
+        function tilt(event) {
+
+          const box =
+            card.getBoundingClientRect();
 
 
-        card.tabIndex =
-          0;
+          const x =
+            (event.clientX - box.left) /
+            box.width -
+            0.5;
 
 
-        card.setAttribute(
-          "role",
-          "link"
+          const y =
+            (event.clientY - box.top) /
+            box.height -
+            0.5;
+
+
+          card.classList.add(
+            "m3d-active"
+          );
+
+
+          card.style.transform =
+            "perspective(700px)" +
+            " translateY(-10px)" +
+            " rotateX(" +
+            (-y * 24) +
+            "deg)" +
+            " rotateY(" +
+            (x * 24) +
+            "deg)" +
+            " scale(1.06)";
+
+
+          glare.style.background =
+            "radial-gradient(" +
+            "circle at " +
+            ((x + 0.5) * 100) +
+            "% " +
+            ((y + 0.5) * 100) +
+            "%," +
+            "rgba(212,175,55,.35)," +
+            "transparent 60%)";
+
+        }
+
+
+        function reset() {
+
+          card.classList.remove(
+            "m3d-active"
+          );
+
+          card.style.transform =
+            "";
+
+        }
+
+
+        card.addEventListener(
+          "pointerdown",
+          tilt
         );
 
 
         card.addEventListener(
-          "click",
-          function () {
-
-            window.location.href =
-              "inquiry.html";
-
-          }
+          "pointermove",
+          tilt
         );
 
 
         card.addEventListener(
-          "keydown",
-          function (event) {
+          "pointerleave",
+          reset
+        );
 
-            if (
-              event.key === "Enter"
-            ) {
+
+        card.addEventListener(
+          "pointercancel",
+          reset
+        );
+
+
+        /* -----------------------------------------------
+           SERVICE CARD CTA
+        ----------------------------------------------- */
+
+        if (
+          card.classList.contains(
+            "service-card"
+          )
+        ) {
+
+          const cta =
+            document.createElement(
+              "span"
+            );
+
+
+          cta.className =
+            "m3d-cta";
+
+
+          cta.textContent =
+            "Enquire now →";
+
+
+          card.appendChild(
+            cta
+          );
+
+
+          card.style.cursor =
+            "pointer";
+
+
+          card.tabIndex =
+            0;
+
+
+          card.setAttribute(
+            "role",
+            "link"
+          );
+
+
+          card.addEventListener(
+            "click",
+            function () {
 
               window.location.href =
                 "inquiry.html";
 
             }
+          );
 
-          }
-        );
+
+          card.addEventListener(
+            "keydown",
+            function (event) {
+
+              if (
+                event.key === "Enter"
+              ) {
+
+                window.location.href =
+                  "inquiry.html";
+
+              }
+
+            }
+          );
+
+        }
 
       }
-
-    });
+    );
 
 
     /* =====================================================
@@ -1474,21 +1643,19 @@
           if (
             event.pointerType !== "mouse"
           ) {
-
             return;
-
           }
 
 
           const x =
             event.clientX /
-              window.innerWidth -
+            window.innerWidth -
             0.5;
 
 
           const y =
             event.clientY /
-              window.innerHeight -
+            window.innerHeight -
             0.5;
 
 
@@ -1521,9 +1688,9 @@
       );
 
 
-      /* ===================================================
+      /* -----------------------------------------------
          HERO VIDEO PARALLAX
-      =================================================== */
+      ----------------------------------------------- */
 
       const video =
         hero.querySelector(
@@ -1544,8 +1711,7 @@
 
               video.style.translate =
                 "0 " +
-                window.scrollY *
-                0.3 +
+                window.scrollY * 0.3 +
                 "px";
 
             }
@@ -1568,8 +1734,7 @@
   ======================================================= */
 
   if (
-    document.readyState ===
-    "loading"
+    document.readyState === "loading"
   ) {
 
     document.addEventListener(
